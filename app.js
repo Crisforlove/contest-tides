@@ -46,7 +46,7 @@ function row({c,S}){const n=nextS(S)||S[0],e=s=>s[3]==='ok'?'':' e',Y=S.filter(s
 let OPT=innerWidth>820;
 function route(m){if(m)st.m=m;if(!st.m||st.m>maxM())st.m=Math.min(cm,maxM());const [top,opt]=rows(),gt=gates();
  const soon=top.flatMap(({c,S})=>S.filter(s=>s[1]&&s[3]!=='est'&&left(s[1],now)>=0).map(s=>({c,s}))).sort((a,b)=>a.s[1].localeCompare(b.s[1])).slice(0,3);
- main.innerHTML=`<section class="hero"><svg class="sail" viewBox="0 0 300 300" aria-hidden="true"><path d="M10 6C150 20 292 110 290 240 288 262 276 280 262 290 270 240 236 214 176 222 110 232 56 262 6 290 70 220 96 120 10 6Z"/></svg><div class="w"><h1><span class="ph">2027 年，</span><span class="ph">孩子考哪场比赛</span></h1><p class="lead">点一下孩子现在的年级，看推荐考哪几场、几号报名、几号考。</p>${picker()}</div></section>
+ main.innerHTML=`<section class="hero">${seaHTML()}<div class="w"><h1><span class="ph">2027 年，</span><span class="ph">孩子考哪场比赛</span></h1><p class="lead">点孩子现在的年级，看推荐考哪几场、几号报名、几号考。</p>${picker()}<div class="stop"><div class="in" aria-live="polite"></div><p class="acts"><button class="btn" data-boat>看详情</button><button class="ar" data-sail="-1" aria-label="上一场推荐">‹</button><button class="ar" data-sail="1" aria-label="下一场推荐">›</button></p></div></div></section>
  <div class="w pg"><section><div class="sh"><div><h2>${st.g} 年级，推荐这 ${top.length} 场${eg?'<small class="tag">举例，请先选年级</small>':''}</h2><p>不用都考，一年选两三场就够。${st.g<12?`9 月起按 ${st.g+1} 年级推荐。`:'只排到 8 月毕业。'}</p></div><ul class="lg"><li><i class="du"></i>报名截止</li><li><i class="on"></i>比赛</li><li><i class="on e"></i>空心是预计或暂定</li></ul></div>
  <div class="ch" style="--m:${st.m-1}"><div class="hd"><span class="nm">比赛</span><div class="ms" role="group" aria-label="选月份，下面显示这个月的比赛">${M12.map(m=>`<button data-m="${m}" ${m>maxM()?'disabled':''} aria-pressed="${m===st.m}" aria-label="${m} 月">${m}<span> 月</span></button>`).join('')}</div><span class="d1">报名截止</span><span class="d2">比赛</span></div><div class="cl" aria-hidden="true"><i></i>${now>='2027'&&now<'2028'?`<u style="left:${px(now)}%"></u>`:''}</div>
  <section class="gp">${top.map(row).join('')}</section>${opt.length?`<section class="gp ${OPT?'':'shut'}"><h3><button data-opt aria-expanded="${OPT}">也可以考<small>${opt.length} 场，想多试一场再看</small></button></h3>${opt.map(row).join('')}</section>`:''}</div>
@@ -54,7 +54,7 @@ function route(m){if(m)st.m=m;if(!st.m||st.m>maxM())st.m=Math.min(cm,maxM());con
  ${soon.length?`<section class="soon" aria-label="最近的报名截止"><h2>最近要报名</h2><ul>${soon.map(({c,s})=>`<li><button data-c="${c.id}"><b class="num">${short(s[1])}</b><span><b>${c.name}</b><small>${wait(s[1])||(inv(c)?'提交截止':'报名截止')}</small></span></button></li>`).join('')}</ul></section>`:''}
  <section id="mon"></section>
  <section class="tk"><h2>保存这份安排</h2><p class="acts"><button class="btn" data-pic="year">存成图片</button><button class="btn line" data-ics>加进手机日历</button><button class="btn line" data-share>复制链接</button><button class="btn line" data-print>打印</button></p></section></div>`;
- month1()}
+ month1();const at=top.findIndex(r=>r.S.some(s=>!gone(s[1]||s[2])));startSea($('.hero'),top,Math.max(0,at))}
 /* 当月安排：一个重点，两个可选 */
 function month1(){const m=st.m,p=mine(m),rec=new Set(rows()[0].map(r=>r.c.id)),gx=GONGXUE[m-1],nx=p.items.length?0:rows().flat().filter(r=>r.top&&key(r.S[0])>'2027-'+String(m+1).padStart(2,'0'))[0];$('.ch').style.setProperty('--m',m-1);document.querySelectorAll('.ms button').forEach((b,i)=>b.setAttribute('aria-pressed',i+1===m));
  $('#mon').innerHTML=`<div class="sh"><h2>${p.items.length?`${m} 月要看的比赛`:`${m} 月没有要准备的比赛`}</h2><div class="tn"><button data-turn="-1" aria-label="上个月" ${m===1?'disabled':''}>‹</button><button data-turn="1" aria-label="下个月" ${m===maxM()?'disabled':''}>›</button></div></div>
@@ -118,13 +118,13 @@ const redo=sel=>{save();const y=scrollY;route();scrollTo(0,y);$(sel)?.focus({pre
 
 function go(){const h=location.hash.slice(1)||'route',[p,x]=h.split('/'),r=/^g(\d+)-(all|math|cs)(-top)?(?:~([\dbc]+))?$/.exec(p),mm=/^m(\d+)$/.exec(p),n=Math.min(12,Math.max(1,+x||cm));
  if(r&&+r[1]>=1&&+r[1]<=12){eg=false;st={...st,g:+r[1],d:r[2],t:r[3]?1:0,m:0};const w={};for(const y of (r[4]||'').matchAll(/(\d+)([bc])/g))if(+y[1]<13)w[+y[1]]=y[2]==='b'?1:2;st.w={...st.w,[wk()]:w};save()}
- if(dlg.open)dlg.close();const pg={all:list,family,exam,bands,...(SHOW_COURSE?{course}:{}),brief:()=>briefing(n)}[p],cur=pg?p:'route';
+ if(dlg.open)dlg.close();stopSea();const pg={all:list,family,exam,bands,...(SHOW_COURSE?{course}:{}),brief:()=>briefing(n)}[p],cur=pg?p:'route';
  document.body.dataset.p=cur;pg?pg():route(mm?Math.min(12,Math.max(1,+mm[1])):0);
  $('#nav').innerHTML=TABS.map(([k,t])=>`<a href="#${k}" ${k===cur?'aria-current="page"':''}>${t}</a>`).join('');document.querySelectorAll('footer nav a').forEach(a=>a.hash==='#'+cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
 addEventListener('hashchange',go);
 addEventListener('keydown',e=>{if($('.ms')&&!dlg.open&&!/INPUT|SELECT/.test(e.target.tagName)&&!e.metaKey&&!e.altKey&&!e.ctrlKey){const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();turn(st.m+d);if(e.target.closest('.ms'))$(`[data-m="${st.m}"]`).focus()}}});
 addEventListener('click',e=>{if(e.target===dlg)return dlg.close();const t=e.target.closest('button,[data-x]');if(!t)return;const D=t.dataset,has=k=>k in D;
- if(has('o'))return answer(t);if(has('c'))return detail(D.c);if(has('x'))return dlg.close();
+ if(has('o'))return answer(t);if(has('sail'))return sailBy(+D.sail);if(has('boat')){const id=boatAt();return id&&detail(id)}if(has('c'))return detail(D.c);if(has('x'))return dlg.close();
  if(has('g')){eg=false;st.g=+D.g;if(st.g<10)st.t=0;return redo(`[data-g="${D.g}"]`)}if(has('d')){st.d=D.d;return redo(`[data-d="${D.d}"]`)}if(has('t')){st.t=+D.t;return redo(`[data-t="${D.t}"]`)}
  if(has('m')){turn(+D.m);if(innerWidth<=820)$('#mon').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
  if(has('turn')){turn(st.m+ +D.turn);return($(`[data-turn="${D.turn}"]:not(:disabled)`)||$('.tn button:not(:disabled)')).focus({preventScroll:true})}
