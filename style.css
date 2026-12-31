@@ -234,3 +234,10 @@ footer nav{max-width:1176px;margin:0 auto 10px;display:flex;flex-wrap:wrap;gap:6
 @media(max-width:820px){.t-cs .tw2{justify-content:flex-start}}
 @media(min-width:821px) and (max-width:1180px){.flt{flex-wrap:nowrap;gap:0 6px;margin-left:-9px}.flt button{padding:4px 8px;font-size:.9rem;white-space:nowrap}}
 @media(min-width:821px) and (max-width:1180px){.t-math .tru .lf b small{display:block;margin:0}}
+
+/* ── 第七轮：数学树的两组分类。叶子的颜色就是性质：橙＝兴趣，白＝严肃，各一半＝都算 */
+.t-math{--both:linear-gradient(105deg,var(--orange) 0 66%,#fff 66.3%)}.t-math .q-f{background:var(--orange)}.t-math .q-s{background:#fff}.t-math .q-fs{background:var(--both)}
+.t-math .lf{transition:transform .2s cubic-bezier(.3,1.6,.5,1),opacity .25s}.grow.t-math .lf.dim{opacity:.22}
+.pkb{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:-12px 0 34px}.pkb div{display:flex;gap:8px}.pkb button{padding:9px 20px;font-weight:900;font-size:1.05rem;border-radius:20px 20px 20px 4px;box-shadow:inset 0 0 0 2px var(--navy);transition:transform .15s}.pkb button:hover{transform:translateY(-2px)}
+.pkb .m-f{background:var(--orange);box-shadow:none}.pkb .m-s{background:#fff;box-shadow:none}.pkb [aria-pressed=true]{background:var(--navy);color:#fff}
+@media(max-width:820px){.pkb{margin:-4px 0 24px;gap:8px 16px}.pkb button{padding:8px 13px;font-size:.98rem}.pkb p{flex-basis:100%}}

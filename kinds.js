@@ -9,6 +9,11 @@ code:{n:'编程',s:'写出能运行的程序',bg:o,ink:n,alt:[o,p],q:'usaco'},
 logic:{n:'逻辑和语言',s:'只靠推理，不用背公式',bg:t,ink:'#FFFFFF',alt:[t],q:'ilo'},
 make:{n:'作品和商赛',s:'不考试，交一件自己做的东西',bg:'#CED7BC',ink:n,alt:['#CED7BC','#FCBFA3'],q:''}};
 const K={ct:'cat bebras ukcc acsl cos',logic:'ilo lingo',make:'ssc swiftcn technovation igem aichuang aiart roblox gamegala songqingling icc whartoninvest trading'};
+/* 数学赛再分两组，互不排斥。兴趣：题目有趣或贴近课内，重在体验；严肃：奥数题型、分数线、晋级或升学会看。两边都写的就是两种都算 */
+const FUN='kangaroo smkc cml moems teamup mkasia'.split(' '),BOTH='zijing mathleague amcau jmc gauss xiwang wtmc'.split(' ');
+window.moodOf=c=>c.line!=='math'?'':FUN.includes(c.id)?'f':BOTH.includes(c.id)?'fs':'s';
+window.moodName=c=>({f:'兴趣赛',s:'严肃竞赛',fs:'兴趣和严肃都算'})[moodOf(c)];
+window.formOf=c=>{const t=/团队|团体|组队/.test(c.form);return(t&&!/个人/.test(c.form)?'':'p')+(t?'t':'')};
 window.kindOf=c=>{for(const x in K)if(K[x].split(' ').includes(c.id))return x;return c.line==='math'?'math':'code'};
 const F={美国:'amc8 amc10 amc12 aime usamo moems mathleague ccl arml pumac smt mmaths bmmt bmt jhmt acsl usaco usaaio calico picoctf ssc whartonds whartoninvest kaggle codequest technovation trading',英国:'jmc jmo imc ukmtoly smc mcgmog bmo ukcc',加拿大:'gauss pcf fgh euclid csmc ctmc teamup cjmc clmc comc cmoca ccc',澳大利亚:'amcau aimoau amo',新加坡:'seamo sasmo smkc smo simoc cos',中国:'huashu xiwang chsml cmocn csp noip noi noai xinxi aichuang aiart swiftcn roblox songqingling lingo',中国香港:'zijing huaxia gangao imohkc',北美:'cml'};
 window.fromOf=c=>{for(const x in F)if(F[x].split(' ').includes(c.id))return x;return'国际'};
