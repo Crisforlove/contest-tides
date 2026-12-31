@@ -207,37 +207,38 @@ footer nav{max-width:1176px;margin:0 auto 10px;display:flex;flex-wrap:wrap;gap:6
 /* ── 第六轮：入门清单和两棵比赛树 */
 .fst{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;align-items:center;margin-top:16px}.fst p{font-weight:700}.fst div{display:flex;flex-wrap:wrap;gap:8px}
 .fst button{background:#fff;color:var(--navy);font-weight:900;font-size:1.08rem;padding:8px 17px;border-radius:20px 20px 20px 4px;transition:background .3s,transform .2s}.fst button:hover{transform:translateY(-3px)}.fst .on{background:var(--sun)}
-.tree{--wd:#012033;padding:72px 0 64px;color:var(--navy);overflow:hidden}.t-math{background:#BDE0F5}.t-cs{background:#FFE371}
-.tree h2{font-size:clamp(2.1rem,4.6vw,3.8rem)}.tsay{font-size:1.15rem;margin:8px 0 34px;max-width:34em}
-.tb{position:relative;display:grid;grid-template-columns:200px 190px 1fr;gap:0 34px}.t-cs .tb{grid-template-columns:230px 1fr;gap:0 80px}
-.t-math .crown{padding-left:34px}.wood{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.wood path{fill:none;stroke:var(--wd);stroke-linecap:round}.wood .tr0{fill:var(--wd);stroke:none}
-.tru,.crown{position:relative;display:flex;flex-direction:column}.tru ul{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:14px}
-.tb h3{font-size:1.12rem;min-height:58px}.tb h3 small{display:block;font-size:.88rem;font-weight:400;margin-top:3px}
-.ch,.br{display:grid;grid-template-columns:repeat(3,1fr);gap:0 26px}.br{position:relative;padding:27px 0 9px 20px}.ch{padding-left:20px}.cn{position:absolute;left:20px;top:2px;font-size:.88rem;font-weight:700}.tw2{display:flex;flex-direction:column;gap:12px;justify-content:center;align-items:flex-start;min-height:52px}
-.t-cs .br{padding-top:46px;padding-bottom:22px}.t-cs .cn{font-size:1.2rem;font-weight:900;top:8px}
-.lf{display:block;background:#fff;color:var(--navy);line-height:1.35;border-radius:24px 24px 24px 4px;padding:7px 18px 8px;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}.lf:hover{transform:translateY(-3px) rotate(-1.5deg)}.lf b{display:block;font-weight:900;font-size:1.06rem}.lf span,.lf small{display:block;font-size:.84rem}.lf em{display:block;font-size:.84rem;font-weight:700}
-.tru .lf{width:100%;padding:11px 18px 12px}.tru .lf b{font-size:1.24rem}.k1 .lf{background:var(--orange);color:var(--navy)}.k1 .lf b{font-size:1.42rem}.k2 .lf{background:var(--peach)}.t-cs .main .v2{background:var(--orange)}.t-cs .main .lf b{font-size:1.3rem}
-.tup{margin-top:30px}.tup button{font-weight:700;text-decoration:underline;text-underline-offset:4px}
-@media(prefers-reduced-motion:no-preference){.tree:not(.grow) .lf{opacity:0;transform:scale(.6)}.tree:not(.grow) .wood path:not(.tr0){stroke-dasharray:1;stroke-dashoffset:1}
-.grow .wood path:not(.tr0){animation:grow .55s ease-out calc(var(--i)*.16s) backwards;stroke-dasharray:1.01}.grow .lf{animation:leaf .4s cubic-bezier(.3,1.5,.5,1) calc(var(--i)*.17s + .15s) backwards}}
-@keyframes grow{from{stroke-dashoffset:1.01}}@keyframes leaf{from{opacity:0;transform:scale(.6)}}
 .nx2{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:20px;padding:12px 18px;background:#E3F1FA;border-radius:20px 20px 20px 4px}.nx2 button{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 @media(min-width:821px){.intro .swap{top:12.5%}.intro .swap h1{font-size:clamp(1.9rem,min(3.7vw,6vh),3.5rem)}.intro .sub{margin-top:8px}}
-@media(min-width:821px) and (max-width:1180px){.tb{grid-template-columns:172px 164px 1fr;gap:0 22px}.t-math .crown{padding-left:26px}.ch,.br{gap:0 12px}.lf{padding-left:13px;padding-right:11px}.tru .lf{padding-left:14px;padding-right:10px}.t-cs .tb{grid-template-columns:200px 1fr;gap:0 60px}}
-@media(max-width:820px){.fst{grid-template-columns:1fr;gap:6px;margin-top:12px}.fst div{gap:7px}.fst button{padding:8px 13px;font-size:1rem}.fst p:nth-of-type(2){margin-top:6px}
-.tree{padding:46px 0 44px}.tsay{margin-bottom:22px;font-size:1.05rem}.tb,.t-cs .tb{display:block;padding-left:34px}.tb h3{min-height:0;margin-bottom:10px}.tru{margin-bottom:26px}.tru ul{gap:10px}.t-math .crown{padding:0}
-.ch,.br{gap:0 7px;padding-left:0}.br{padding-top:28px}.t-cs .br{padding-top:44px}.cn{left:0}.ch h3{font-size:1rem}.ch small{font-size:.8rem}.lf{padding:7px 9px 8px;border-radius:16px 16px 16px 4px}.tw2 .lf{width:100%}.tw2 .lf b,.t-cs .main .lf b{font-size:.96rem;overflow-wrap:anywhere}.tw2 .lf span,.tw2 .lf small,.tw2 .lf em{font-size:.78rem}.tup{line-height:1.9}}
-.tru .lf b small{display:inline;margin-left:8px;font-weight:400;font-size:.8rem;white-space:nowrap}
-@media(min-width:821px){.t-math .k1 ul{justify-content:space-between;gap:16px}.t-math .k1 li:nth-child(3){margin-top:44px}.t-math .k2 ul{padding:10px 0}.tb h3{min-height:62px}}
-.lf b{text-wrap:nowrap}.tw2 .lf b{text-wrap:wrap}.tru .lf b small{margin-left:6px;font-size:.76rem}
-@media(min-width:821px){.t-cs .lf b small{display:inline;margin-left:8px;font-weight:400;font-size:.8rem}}.tw2 .lf b small{font-weight:400}
-@media(max-width:820px){.t-cs .tw2{justify-content:flex-start}}
+@media(max-width:820px){.fst{grid-template-columns:1fr;gap:6px;margin-top:12px}.fst div{gap:7px}.fst button{padding:8px 13px;font-size:1rem}.fst p:nth-of-type(2){margin-top:6px}}
 @media(min-width:821px) and (max-width:1180px){.flt{flex-wrap:nowrap;gap:0 6px;margin-left:-9px}.flt button{padding:4px 8px;font-size:.9rem;white-space:nowrap}}
-@media(min-width:821px) and (max-width:1180px){.t-math .tru .lf b small{display:block;margin:0}}
 
-/* ── 第七轮：数学树的两组分类。叶子的颜色就是性质：橙＝兴趣，白＝严肃，各一半＝都算 */
-.t-math{--both:linear-gradient(105deg,var(--orange) 0 66%,#fff 66.3%)}.t-math .q-f{background:var(--orange)}.t-math .q-s{background:#fff}.t-math .q-fs{background:var(--both)}
-.t-math .lf{transition:transform .2s cubic-bezier(.3,1.6,.5,1),opacity .25s}.grow.t-math .lf.dim{opacity:.22}
-.pkb{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:-12px 0 34px}.pkb div{display:flex;gap:8px}.pkb button{padding:9px 20px;font-weight:900;font-size:1.05rem;border-radius:20px 20px 20px 4px;box-shadow:inset 0 0 0 2px var(--navy);transition:transform .15s}.pkb button:hover{transform:translateY(-2px)}
-.pkb .m-f{background:var(--orange);box-shadow:none}.pkb .m-s{background:#fff;box-shadow:none}.pkb [aria-pressed=true]{background:var(--navy);color:#fff}
-@media(max-width:820px){.pkb{margin:-4px 0 24px;gap:8px 16px}.pkb button{padding:8px 13px;font-size:.98rem}.pkb p{flex-basis:100%}}
+/* ── 第八轮：树是一张画。叶子颜色：橙＝兴趣，黄＝都算，米白＝严肃；双层叶＝团体赛 */
+.tree{--bark:#4A2A1C;color:var(--navy);overflow:hidden;position:relative}.t-math{background:#CDE9F7}.t-cs{background:#FFE99A}
+.tree h2{font-size:clamp(2.1rem,4.6vw,3.8rem)}.tsay{font-size:1.1rem;margin-top:6px}
+.wd{fill:var(--bark)}.q-f{--lf:#F56202;--ed:#C94E00}.q-fs{--lf:#FFE371;--ed:#E2BC2E}.q-s{--lf:#FFFDF7;--ed:#D5DCCB}
+.lf{--lf:#FFFDF7;--ed:#D5DCCB;position:relative;display:block;color:var(--navy);text-align:center;line-height:1.2;transition:scale .22s cubic-bezier(.3,1.7,.5,1),opacity .25s}.lf.q-f{--lf:#FF7A1F;--ed:#D95700}.lf.q-fs{--lf:#FFE371;--ed:#E2BC2E}
+.lf::after,.lf::before{content:"";position:absolute;inset:0;border-radius:7px 64% 7px 64%/7px 88% 7px 88%;z-index:-1}.lf::after{background:linear-gradient(to bottom right,transparent calc(50% - 1px),var(--ed) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),var(--lf);background:var(--lf);box-shadow:inset -5px -5px 0 var(--ed)}
+.lf{isolation:isolate}.lf.tm::before{background:var(--ed);transform:rotate(-13deg) translate(-3px,-5px);z-index:-2}
+.lt2{display:block;padding:.75em 1.35em .8em}.lf b{display:block;font-weight:900;white-space:nowrap}.lf small{display:block;font-weight:700;white-space:nowrap}
+.lf:hover,.lf:focus-visible{scale:1.13;z-index:5}.grow .lf.dim{opacity:.2}
+.t-cs .v1{--lf:#FF7A1F;--ed:#D95700}
+.pkb{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.pkb div{display:flex;gap:6px}.pkb button{padding:8px 17px;font-weight:900;border-radius:99px;box-shadow:inset 0 0 0 2px var(--navy);transition:transform .15s}.pkb button:hover{transform:translateY(-2px)}.pkb [aria-pressed=true]{background:var(--navy);color:#fff}
+.pkb p{flex-basis:100%;font-size:.95rem}.key i{display:inline-block;width:26px;height:15px;border-radius:3px 100% 3px 100%;background:var(--lf);margin:0 6px 0 16px;vertical-align:-2px}.key i:first-child{margin-left:0}.key .dbl{background:#D5DCCB;box-shadow:5px 4px 0 -1px #fff;margin-right:12px}
+.tup button{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.pic{padding:46px 0 0}.pic .hd2{position:relative;z-index:4;display:flex;justify-content:space-between;align-items:flex-start;height:0}.pic .pkb{width:372px;gap:8px 12px}.pic .pkb p{line-height:1.3}
+.pic .scene{margin-top:78px}.pic.t-cs .scene{margin-top:52px}.scene{position:relative;container-type:inline-size;margin:0 auto}.scene>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.nd{position:absolute;translate:-50% -50%;rotate:var(--r);z-index:2}.nd:hover,.nd:focus-within{z-index:4}
+.nd .lf b{font-size:max(1.38cqw,13px)}.nd .lf small{font-size:max(1.1cqw,12px)}.nd .v1 b{font-size:2cqw}.nd .v1 small{font-size:max(1.2cqw,12px)}.nd .v2 b{font-size:1.62cqw}.nd .lt2{font-size:1.1cqw}.nd .v2 .lt2{padding:.95em 2em 1em}.nd .v1 .lt2{padding:1.1em 2.5em 1.15em}
+.lbx{position:absolute;translate:-50% -50%;font-size:max(1.15cqw,12px);line-height:1.35;text-align:center;white-space:nowrap}.lbx b{display:block;font-size:1.32cqw;font-weight:900}.cty{font-weight:900;font-size:max(1.2cqw,12px)}.side b{font-size:1.75cqw}.side,.big{font-size:max(1.22cqw,12px)}.big b{font-size:2.2cqw}.t-cs .lbx:nth-of-type(1){color:var(--navy)}
+.pic .tup{position:relative;z-index:3;margin:-1px calc(50% - 50vw) 0;padding:14px calc(50vw - 50%) 40px;background:#1259AF;color:#fff}
+@media(prefers-reduced-motion:no-preference){
+.pic .lf{animation:sway 5s ease-in-out calc(var(--i)*-1.1s) infinite}@keyframes sway{0%,100%{rotate:-1.3deg}50%{rotate:1.3deg}}.bt{animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(6px)}}
+.pic:not(.grow) .nd,.pic:not(.grow) .cn1,.pic:not(.grow) .cn2,.pic:not(.grow) .cn3,.col:not(.grow) .lf{opacity:0}
+.grow .nd{animation:pop .45s cubic-bezier(.3,1.6,.5,1) calc(var(--i)*.17s + .35s) backwards}@keyframes pop{from{opacity:0;scale:.2}}
+.grow .cn1,.grow .cn2,.grow .cn3{transform-box:fill-box;transform-origin:50% 88%;animation:puff .7s cubic-bezier(.3,1.35,.5,1) backwards}.grow .cn2{animation-delay:.16s}.grow .cn3{animation-delay:.32s}@keyframes puff{from{opacity:0;transform:scale(.3)}}
+.col.grow .lf{animation:pop .4s cubic-bezier(.3,1.5,.5,1) backwards}}
+.col{padding:46px 0 40px}.col .pkb{margin:16px 0 24px}.col .pkb button{padding:8px 14px;font-size:.98rem}.col .tb{position:relative;padding-left:38px;margin-top:22px}.wood{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.tb h3{font-size:1.12rem;margin-bottom:12px}.tb h3 small{display:block;font-size:.85rem;font-weight:400;margin-top:2px}.tru,.crown{position:relative}.tru{margin-bottom:28px}.tru ul{display:grid;grid-template-columns:1fr 1fr;gap:12px 8px}
+.col .lf{width:100%}.col .lt2{padding:.85em .3em .9em}.col .tru .lf b{font-size:1.18rem}.col .lf small{font-size:.8rem}.col .lf b{font-size:.98rem}.col .tw2 .lf b{white-space:normal;font-size:.92rem}.col .tw2 .lf small{white-space:normal;font-size:.74rem}
+.ch,.br{display:grid;grid-template-columns:repeat(3,1fr);gap:0 6px}.ch h3{font-size:.98rem}.br{position:relative;padding:36px 8px 14px;margin:0 -8px 10px;border-radius:26px 60px 30px 60px;background:linear-gradient(90deg,#C9DDB2 0 33.3%,#8DC0A4 33.3% 66.6%,#6DB0A3 66.6%)}.cn{position:absolute;left:16px;top:9px;font-weight:900;font-size:.92rem}.tw2{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.t-cs .br{background:#F3C64A}.t-cs .br.main{background:#7DB9A6}.t-cs .tw2{justify-content:flex-start}.t-cs .cn{font-size:1.05rem}.col .tup{line-height:1.9;margin-top:22px}
