@@ -1,14 +1,15 @@
 /* 一条主线：选年级 → 每月一场（海面）→ 全年表（海面下）→ 单场详情 */
 const $=s=>document.querySelector(s),main=$('#main'),dlg=$('#dlg');
 const HOW={co:'亲子共学会讲',class:'有课程',self:'自己报名'},LV=['','入门','入门以上','中等','较难','很难'],DN={all:'数学和计算机',math:'只看数学',cs:'只看计算机'};
-const TABS=[['route','每月推荐'],['all','全部比赛'],['family','亲子共学'],...(SHOW_COURSE?[['course','课程']]:[])];
+const TABS=[['home','从哪开始'],['route','每月推荐'],['all','全部比赛'],['family','亲子共学'],...(SHOW_COURSE?[['course','课程']]:[])];
 const M12=[...Array(12)].map((_,i)=>i+1);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let st={g:0,d:'all',t:0,m:0,w:{},p:[]};try{Object.assign(st,JSON.parse(localStorage.tides2||'{}'))}catch{}
+/* n：0 入门，1 进阶；和年级是两回事 */
+let st={n:0,g:0,d:'all',t:0,m:0,w:{},p:[]};try{Object.assign(st,JSON.parse(localStorage.tides2||'{}'))}catch{}
 /* 北京时间的今天；2027 年以前一律当作 1 月 */
 const now=new Date(Date.now()+288e5).toISOString().slice(0,10),cm=now<'2027'?1:now>'2028'?12:+now.slice(5,7);
 const gone=d=>d&&(d.length>7?d<now:d<now.slice(0,7)),inv=c=>c.id==='ssc';
-const topG=()=>st.g>=10&&st.t,maxM=()=>st.g===12?8:12;
+const topG=()=>st.n&&st.g>=10&&st.t,maxM=()=>st.g===12?8:12;
 const Q={ok:'',plan:'暂定',est:'预计'};
 const used=new Set(Object.values(ROUTE).flatMap(o=>Object.values(o).flat().map(r=>r[0])));
 const gs=c=>c.g[0]===c.g[1]?`${c.g[0]}`:`${c.g[0]}–${c.g[1]}`;
@@ -16,8 +17,8 @@ const hw=c=>{const h=c.how.filter(x=>SHOW_COURSE||x!=='class');return(h.length?h
 const nb=t=>t.replace(/（(预计|暂定)）$/,'<span class="nb">$&</span>');
 const wait=d=>{const n=left(d,now);return n===null||n<0||n>120?'':n?`还有 ${n} 天`:'就是今天'};
 /* 家长换过的重点：st.w 记下哪个月换成了第几件 */
-const wk=()=>st.g+st.d+(topG()?1:0),wm=()=>st.w[wk()]||{};
-const mine=m=>{const p=pick(st.g,st.d,m,st.t),k=wm()[m]||0;return p.items[k]?{...p,k,raw:p.items,items:swapped(p.items,k)}:{...p,k:0,raw:p.items}};
+const wk=()=>(st.n?'':'n')+st.g+st.d+(topG()?1:0),wm=()=>st.w[wk()]||{};
+const mine=m=>{const p=pick(st.g,st.d,m,st.t,!st.n),k=wm()[m]||0;return p.items[k]?{...p,k,raw:p.items,items:swapped(p.items,k)}:{...p,k:0,raw:p.items}};
 /* 这个年级能考的场次；ILO 分初级、高级组 */
 const gAt=d=>+d.slice(5,7)>=9?st.g+1:st.g;
 const mySess=c=>{const ok=s=>{const d=s[2]||s[1],g=d>'2028'?st.g+1:gAt(d);return!s[5]&&!(s[1]&&s[1]<'2027')&&g<=12&&g>=c.g[0]&&g<=c.g[1]&&(c.id!=='ilo'||s[0].startsWith(g>=9?'高':'初'))},a=(c.s||[]).filter(ok),b=a.filter(s=>(s[2]||s[1])<'2028');return b.length?b:a};
@@ -44,7 +45,7 @@ function rows(){const R=new Map;for(const m of M12){const p=mine(m);if(p.grad)br
  /* 最多推荐 6 场：排第一的月份越多越靠前，家长自己换上的一定留下 */
  const T=new Set([...a].filter(r=>r.top).sort((x,y)=>y.top-x.top).slice(0,6));return[a.filter(r=>T.has(r)),a.filter(r=>!T.has(r))]}
 /* 要先晋级的：这个年级段会遇到，但不能直接报名 */
-function gates(){const o=new Map;for(const m of M12){const g=m>=9?st.g+1:st.g;if(g>12)break;for(const [id,,only] of ROUTE[bandOf(g,st.t)][m]){const c=ALL.get(id),l=m<9&&LATE[id];if(!c.s||!(GATE[id]||l)||g<c.g[0]||g>c.g[1]||only&&(g<only[0]||g>only[1])||st.d!=='all'&&c.line!=='both'&&c.line!==st.d)continue;const s=c.s.find(s=>s[2]>='2027'&&(GATE[id]||s[5]));o.set(id,[c,l?l[0]:c.name,l?l[1]:GATE[id],s])}}return[...o.values()]}
+function gates(){if(!st.n)return[];const o=new Map;for(const m of M12){const g=m>=9?st.g+1:st.g;if(g>12)break;for(const [id,,only] of ROUTE[bandOf(g,st.t)][m]){const c=ALL.get(id),l=m<9&&LATE[id];if(!c.s||!(GATE[id]||l)||g<c.g[0]||g>c.g[1]||only&&(g<only[0]||g>only[1])||st.d!=='all'&&c.line!=='both'&&c.line!==st.d)continue;const s=c.s.find(s=>s[2]>='2027'&&(GATE[id]||s[5]));o.set(id,[c,l?l[0]:c.name,l?l[1]:GATE[id],s])}}return[...o.values()]}
 const quiz=id=>{const [q,o]=TRY[id];return`<div class="qz" data-quiz="${id}"><p class="qt">试一题<small>我们自己编的，不是真题</small></p><h3>${q}</h3><div class="qo">${o.map((x,i)=>`<button data-o="${i}">${x}</button>`).join('')}</div><p class="an" role="status"></p></div>`};
 function answer(b){const z=b.closest('.qz'),[,,k,why]=TRY[z.dataset.quiz],a=z.querySelector('.an');if(+b.dataset.o!==k){b.classList.add('no');b.disabled=true;a.textContent='不是这个，再想想。';return z.querySelector('.qo button:not(:disabled)').focus({preventScroll:true})}
  b.classList.add('ok');z.querySelectorAll('.qo button').forEach(x=>{if(x!==b)x.disabled=true});a.innerHTML=`<b>对了。</b>${why}`}
@@ -54,13 +55,14 @@ const reco=k=>CONTESTS.filter(c=>used.has(c.id)&&!GATE[c.id]&&kindOf(c)===k).sor
 function kinds(){const e=$('#kinds');if(!e)return;const K=KIND[KD],q=K.q;e.style.cssText=`--bg:${K.bg};--ik:${K.ink}`;e.className=K.ink==='#FFFFFF'?'kds dk2':'kds';
  e.innerHTML=`<div class="w"><h2><span class="ph">这些比赛考什么？</span><span class="ph">先玩一题</span></h2><div class="kt" role="group" aria-label="比赛类别">${Object.entries(KIND).map(([k,v])=>`<button data-kd="${k}" aria-pressed="${k===KD}">${v.n}</button>`).join('')}</div>
  <div class="kp"><svg viewBox="0 0 240 170" aria-hidden="true">${q?TRY[q][4]:stampLook(ALL.get('ssc')).art}</svg><div><p class="ks">${K.s}</p>${q?quiz(q):'<h3 class="mk">做一个能用的小应用、一件发明，或者一个小游戏，再讲清楚为什么做它。</h3><p>适合不爱考试、喜欢动手的孩子。</p>'}</div></div>
- <h3 class="kh">${K.n}类，推荐这几场</h3><ul class="few">${reco(KD).slice(0,6).map(c=>`<li>${card(c)}</li>`).join('')}</ul><p><button class="btn" data-kall="${KD}">看全部 ${CONTESTS.filter(c=>kindOf(c)===KD).length} 场${K.n}比赛</button></p></div>`}
+ <p><button class="btn" data-kall="${KD}">看全部 ${CONTESTS.filter(c=>kindOf(c)===KD).length} 场${K.n}比赛</button></p></div>`}
 const card=c=>{const s=nextS(c.s),due=s&&s[1]&&!gone(s[1]),v=s&&(due?s[1]:s[2]);return`<button data-c="${c.id}"><b>${c.name}</b><span>${isOf(c)}</span><small>${gs(c)} 年级${v?`，${due?(inv(c)?'提交截止':'报名截止'):'比赛'} ${short(v)}${Q[s[3]]?`（${Q[s[3]]}）`:''}`:''}</small></button>`};
 /* ── 每月推荐：一整片海。帆上是这个月先看的比赛，海面下是全年表 */
 /* 没有要准备的月份，帆上写下一场 */
 const nextUp=(m,max)=>{for(let k=m+1;k<=max+1;k++){const p=mine(k);if(!p.grad&&p.items.length)return{c:p.items[0].c,m:k,g:p.g}}return null};
 const nameAt=(m,max)=>{const p=mine(m);return m>max+1||p.grad||!p.items.length?'':p.items[0].c.name};
-const SHOW=['amc8','kangaroo','cat','ilo','usaco','bebras','amcau','csp'];
+const SHOW=['kangaroo','bebras','cml','cat','mathleague','ilo','zijing','acsl'];
+const leaf=(id,l)=>{const c=ALL.get(id),s=nextS(c.s),d=s&&(s[1]&&!gone(s[1])?s[1]:s[2]),g=GONGXUE.find(x=>x[4].includes(id));return`<button class="lf v${l}" style="--i:${l}" data-c="${id}"><b>${c.name}${l<3?`<small>${gs(c)} 年级</small>`:''}</b>${l<3?`<span>${isOf(c)}</span>${d?`<span>${s[1]&&!gone(s[1])?'报名截止':'比赛'} ${short(d)}${Q[s[3]]?`（${Q[s[3]]}）`:''}</span>`:''}${g?`<em>${g[0]} 月共学会玩</em>`:''}`:`<small>${gs(c)} 年级</small>`}</button>`};
 /* 船身上是 CodeRaft 的标志和船名；桅顶伸出一截旗杆 */
 const crop=(x,y,w,h,a,t)=>`<g transform="${t}"><svg width="${w}" height="${h}" viewBox="${a}" overflow="hidden"><image href="img/logo-k.png" width="520" height="155"/></svg></g>`.replace('<svg ',`<svg x="${x}" y="${y}" `);
 const RIG='<path fill="#012033" d="M130 6 103-94 111-97 144 2Z"/>'+crop(0,0,86,86,'0 0 155 155','translate(88 272) rotate(-6)')+crop(0,0,150,47,'182 48 338 106','translate(196 500) rotate(-13)');
@@ -78,31 +80,33 @@ function fly(b,done){const f=$('.flag');if(calm()||!f||!b)return done();const a=
 function hoist(on){const h=$('.hoist');if(!h)return;h.classList.toggle('on',on);h.inert=!on;$('.flag').setAttribute('aria-expanded',on);(on?h.querySelector('[aria-pressed=true]'):$('.flag')).focus({preventScroll:true})}
 const setG=g=>{st.g=g;if(g<10)st.t=0;save();route(Math.min(st.m||cm,maxM()))};
 /* 旗可以直接上下拉：往上拉升年级，往下拉降年级 */
-let dragged=0;function flagDrag(f){let d=null;f.addEventListener('pointerdown',e=>{if(e.button||!st.g)return;d={y:e.clientY,g:st.g};f.setPointerCapture(e.pointerId)});
+let dragged=0;function flagDrag(f){let d=null;f.addEventListener('pointerdown',e=>{if(e.button||atHome())return;d={y:e.clientY,g:st.g};f.setPointerCapture(e.pointerId)});
  f.addEventListener('pointermove',e=>{if(!d)return;const dy=e.clientY-d.y;if(!d.on&&Math.abs(dy)<8)return;d.on=1;const g=Math.min(12,Math.max(1,st.g-Math.round(dy/26)));f.style.translate=`0 ${Math.max(-26,Math.min(60,dy*.35))}px`;if(g!==d.g){d.g=g;setFlag($('.voy'),g)}});
  const up=()=>{if(!d)return;const q=d;d=null;f.style.translate='';if(q.on){dragged=performance.now();if(q.g!==st.g){setG(q.g);$('.flag').focus({preventScroll:true})}}};f.addEventListener('pointerup',up);f.addEventListener('pointercancel',up);
- f.addEventListener('keydown',e=>{const k={ArrowUp:1,ArrowDown:-1}[e.key];if(!k||!st.g)return;e.preventDefault();const g=st.g+k;if(g>0&&g<13){setG(g);$('.flag').focus({preventScroll:true})}})}
+ f.addEventListener('keydown',e=>{const k={ArrowUp:1,ArrowDown:-1}[e.key];if(!k||atHome())return;e.preventDefault();const g=st.g+k;if(g>0&&g<13){setG(g);$('.flag').focus({preventScroll:true})}})}
 let HI=0;const stopHi=()=>{clearInterval(HI);HI=0};
-function route(m0){stopHi();
- const intro=!st.g,n=intro?Array(12).fill(1):flow(),hi=Math.max(...n),tide=n.map(v=>intro?.4:.12+.88*v/hi),max=intro?0:maxM()-1,m=Math.min(max+1,m0||cm);
+/* 首页：帆船加入门清单，往下是两棵树；没选年级时，每月推荐也停在这里 */
+let HOME=1,flying=0;const atHome=()=>!!$('.sea.intro');
+function route(m0){stopHi();flying=0;
+ const intro=HOME||!st.g,n=intro?Array(12).fill(1):flow(),hi=Math.max(...n),tide=n.map(v=>intro?.4:.12+.88*v/hi),max=intro?0:maxM()-1,m=Math.min(max+1,m0||cm);
  const pt=tide.map((v,i)=>[(i+.5)*100,100-v*100]);let cv=`M0 ${pt[0][1]}L${pt[0]}`;pt.forEach(([x,y],i)=>{if(i){const [a,b]=pt[i-1];cv+=`C${a+50} ${b} ${x-50} ${y} ${x} ${y}`}});cv+=`L1200 ${pt[11][1]}`;
  main.innerHTML=`<div class="voy"><div class="sea ${intro?'intro':''}"><section class="stage" aria-label="${intro?'选年级':'每月推荐，可左右拖动'}">
  <div class="big num" aria-hidden="true">${intro?'<i></i>':[...Array(max+1)].map((_,i)=>`<i>${i+1}</i>`).join('')}</div>
  <div class="air" aria-hidden="true">${intro?'':SEASON.slice(0,max+1).map(x=>`<svg viewBox="0 0 80 80">${x}</svg>`).join('')}</div><div class="hz" aria-hidden="true"></div>
  <div class="ship"><div class="rig"><svg class="vessel" viewBox="0 0 520 600" aria-hidden="true"></svg><button class="flag" data-hoist></button></div></div>
  <svg class="wv" viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true"><path/><path/><path/></svg><div class="deep"></div>
- ${intro?'':`<div class="flt"><span role="group" aria-label="看哪类比赛">${[['all','全部'],['math','数学'],['cs','计算机']].map(([k,n])=>`<button data-d="${k}" aria-pressed="${st.d===k}">${n}</button>`).join('')}</span>${st.g>=10?`<span role="group" aria-label="目标">${['申请大学','冲刺奥赛'].map((n,k)=>`<button data-t="${k}" aria-pressed="${+st.t===k}">${n}</button>`).join('')}</span>`:''}</div>`}
+ ${intro?'':`<div class="flt"><span role="group" aria-label="考过没有">${['入门','进阶'].map((n,k)=>`<button data-lvl="${k}" aria-pressed="${+st.n===k}">${n}</button>`).join('')}</span><span role="group" aria-label="看哪类比赛">${[['all','全部'],['math','数学'],['cs','计算机']].map(([k,n])=>`<button data-d="${k}" aria-pressed="${st.d===k}">${n}</button>`).join('')}</span>${st.n&&st.g>=10?`<span role="group" aria-label="目标">${['申请大学','冲刺奥赛'].map((n,k)=>`<button data-t="${k}" aria-pressed="${+st.t===k}">${n}</button>`).join('')}</span>`:''}</div>`}
  <div class="swap" aria-live="polite"></div><div class="fleet"></div>
  ${intro?'':`<button class="turn l" data-turn="-1" aria-label="上个月">‹</button><button class="turn r" data-turn="1" aria-label="下个月">›</button>`}</section>
- ${intro?'':`<nav class="tide" aria-label="选月份：拖小船，或点月份。水位越高，这个月报名和比赛越多"><div class="cv"><svg viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="${cv}L1200 130H0Z"/><path class="ln" d="${cv}"/></svg>${M12.map(k=>nameAt(k,max)?`<svg class="by" data-n="${k-1}" style="left:${(k-.5)/12*100}%;top:${(1-tide[k-1])*100}%" viewBox="0 0 30 40" aria-hidden="true"><path fill="#F56202" d="M11 12H19L24 31H6Z"/><path fill="#F5F0EE" d="M9.400 18H20.600L22.100 24H7.900Z"/><circle cx="15" cy="8" r="5" fill="#FFE371"/></svg>`:'').join('')}<span class="mark">${dinghy('#FFE371','#FFA55F')}</span></div><div class="ms">${M12.map(k=>{const a=nameAt(k,max);return`<button data-m="${k}" ${k>max+1?'disabled':''} aria-label="${k} 月，${a||'没有要准备的比赛'}"><b class="num">${k}</b><small>${a||'—'}</small></button>`}).join('')}</div></nav><div class="hoist" inert><p class="ask">换一面年级旗<button data-hoist class="x" aria-label="收起">×</button></p>${bunt()}</div>`}</div>${intro?'<section id="kinds"></section>':`<section class="below"><div class="w">${chart(max)}</div></section>`}</div>`;if(intro)kinds();
- const root=$('.voy');setFlag(root,st.g);flagDrag(root.querySelector('.flag'));startSea(root,{month:m,tide,max,onMonth:k=>intro?hello(root):fill(root,k,max)})}
+ ${intro?'':`<nav class="tide" aria-label="选月份：拖小船，或点月份。水位越高，这个月报名和比赛越多"><div class="cv"><svg viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="${cv}L1200 130H0Z"/><path class="ln" d="${cv}"/></svg>${M12.map(k=>nameAt(k,max)?`<svg class="by" data-n="${k-1}" style="left:${(k-.5)/12*100}%;top:${(1-tide[k-1])*100}%" viewBox="0 0 30 40" aria-hidden="true"><path fill="#F56202" d="M11 12H19L24 31H6Z"/><path fill="#F5F0EE" d="M9.400 18H20.600L22.100 24H7.900Z"/><circle cx="15" cy="8" r="5" fill="#FFE371"/></svg>`:'').join('')}<span class="mark">${dinghy('#FFE371','#FFA55F')}</span></div><div class="ms">${M12.map(k=>{const a=nameAt(k,max);return`<button data-m="${k}" ${k>max+1?'disabled':''} aria-label="${k} 月，${a||'没有要准备的比赛'}"><b class="num">${k}</b><small>${a||'—'}</small></button>`}).join('')}</div></nav><div class="hoist" inert><p class="ask">换一面年级旗<button data-hoist class="x" aria-label="收起">×</button></p>${bunt()}</div>`}</div>${intro?'<div id="trees"></div><section id="kinds"></section>':`<section class="below"><div class="w">${chart(max)}</div></section>`}</div>`;if(intro){$('#trees').innerHTML=treeHTML('math',leaf)+treeHTML('cs',leaf);growTrees();kinds()}
+ const root=$('.voy');setFlag(root,intro?0:st.g);flagDrag(root.querySelector('.flag'));startSea(root,{month:m,tide,max,onMonth:k=>intro?hello(root):fill(root,k,max)})}
 /* 还没选年级：帆轮流换几场比赛；鼠标放到年级上，换成那个年级这个月的比赛 */
-function hello(r){const v=r.querySelector('.vessel'),say1=(c,p)=>{v.innerHTML=rig(sailText(c));const e=r.querySelector('.now');if(e)e.innerHTML=`${p}<button data-c="${c.id}">${c.name}</button>，${isOf(c)}`};
- r.querySelector('.swap').innerHTML=`<h1>2027 年，<br>孩子考哪场比赛</h1><p class="sub">${CONTESTS.length} 场数学和计算机比赛，按年级、按月份排好。几号报名、几号考、适不适合，都写清楚。</p><p class="now"></p>`;
- r.querySelector('.fleet').innerHTML=`<p class="ask">孩子现在几年级？挑一面旗</p>${bunt()}`;
+function hello(r){const v=r.querySelector('.vessel'),say1=(c,p)=>{v.innerHTML=rig(sailText(c));r.querySelectorAll('.fst button').forEach(b=>b.classList.toggle('on',b.dataset.c===c.id))};
+ r.querySelector('.swap').innerHTML=`<h1>第一次参加比赛，<br>从这几场开始</h1><p class="sub">不用学过奥数，也不用会编程。先挑一场试试。</p><div class="fst">${[['数学','math'],['计算机和逻辑','cs']].map(([n,k])=>`<p>${n}</p><div>${FIRST[k].map(x=>`<button data-c="${x}">${ALL.get(x).name}</button>`).join('')}</div>`).join('')}</div><p class="act"><button class="btn" data-totree>看比赛树，考完接着考什么</button></p>`;
+ r.querySelector('.fleet').innerHTML=`<p class="ask">选孩子的年级，看每个月考哪场</p>${bunt()}`;
  let i=0;const turn=()=>{if(!r.isConnected||document.hidden||dlg.open)return;const c=ALL.get(SHOW[++i%SHOW.length]);refit(()=>r.isConnected&&say1(c,'帆上这场：'))};say1(ALL.get(SHOW[0]),'帆上这场：');
  const start=()=>{stopHi();if(!calm())HI=setInterval(turn,3400)};start();
- r.querySelectorAll('.bunt button').forEach(b=>{const g=+b.dataset.g,on=()=>{stopHi();setFlag(r,g);const a=pick(g,'all',cm,0).items[0];if(a)refit(()=>r.isConnected&&say1(a.c,`${g} 年级，${cm} 月先看：`))};b.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&on());b.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!st.g){setFlag(r,0);start()}})})}
+ r.querySelectorAll('.bunt button').forEach(b=>{const g=+b.dataset.g,on=()=>{stopHi();setFlag(r,g);const a=pick(g,'all',cm,0,!st.n).items[0];if(a)refit(()=>r.isConnected&&say1(a.c,`${g} 年级，${cm} 月先看：`))};b.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&on());b.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&atHome()&&!flying){setFlag(r,0);start()}})})}
 const kchip=c=>c.s?`<span class="kc" style="--c:${KIND[kindOf(c)].bg};--i:${KIND[kindOf(c)].ink}">${KIND[kindOf(c)].n}</span>`:'';
 const ph=t=>t.split(/(?<=，)/).map(x=>`<span class="ph">${x}</span>`).join('');
 function fill(r,m,max){const p=mine(m),gx=GONGXUE[m-1],[a,...b]=p.items,nx=a?null:nextUp(m,max),c=a?a.c:nx&&nx.c,M=`<span class="mo"><b class="num">${m}</b>月</span>`;
@@ -118,7 +122,7 @@ function fill(r,m,max){const p=mine(m),gx=GONGXUE[m-1],[a,...b]=p.items,nx=a?nul
 /* 海面下的全年表：一场一行，空心是报名截止，实心是比赛 */
 function chart(max){const [top,opt]=rows(),gt=gates(),line=({c,S})=>{const n=nextS(S)||S[0],e=s=>s[3]==='ok'?'':' e',Y=S.filter(s=>(s[2]||s[1])<'2028'),dd=(d,q)=>d?`<b class="num${d.startsWith('2027')?'':' y0'}">${short(d)}</b>${q?`<small>${q}</small>`:''}`:'';
   return`<li><button data-c="${c.id}"><span class="yn"><b>${c.name}</b><small>${isOf(c)}</small></span><span class="yt" aria-hidden="true">${Y.map(s=>{const a=s[1],b=s[2],z=a===b?.9:0;return(a&&b&&a<b?`<i class="l${e(s)}" style="left:${px(a)}%;width:${px(b)-px(a)}%"></i>`:'')+(a?`<i class="o${e(s)}" style="left:${px(a)-z}%"></i>`:'')+(b?`<i class="d${e(s)}" style="left:${px(b)+z}%"></i>`:'')}).join('')}</span><span class="y1"><em>${inv(c)?'提交截止':'报名截止'}</em>${n[1]?gone(n[1])?'<small>已截止</small>':dd(n[1],Q[n[3]]):'<small>—</small>'}</span><span class="y2"><em>比赛</em>${inv(c)?'':dd(n[2],Q[n[3]])}</span></button></li>`};
- return`<div class="yy"><h2>${st.g} 年级，这一年推荐 ${top.length} 场</h2><p>不用都考，选两三场就够。${st.g<12?`9 月起按 ${st.g+1} 年级推荐。`:'只排到 8 月毕业。'}</p></div>
+ return`<div class="yy"><h2>${st.g} 年级，${st.n?'考过几场，':'第一次考，'}<span class="ph">这一年推荐 ${top.length} 场</span></h2><p>不用都考，选两三场就够。${st.g<12?`9 月起按 ${st.g+1} 年级推荐。`:'只排到 8 月毕业。'}</p></div>
  <div class="yc"><div class="yh"><span>比赛</span><div role="group" aria-label="点月份，回到海面看那个月">${M12.map(k=>`<button class="num" data-m="${k}" data-up ${k>max+1?'disabled':''} aria-label="${k} 月">${k}</button>`).join('')}</div><span>报名截止</span><span>比赛日</span></div><ul>${top.map(line).join('')}</ul>${opt.length?`<details ${OPT?'open':''}><summary>也可以考的 ${opt.length} 场</summary><ul>${opt.map(line).join('')}</ul></details>`:''}</div>
  <p class="lg"><span><i class="o"></i>报名截止</span><span><i class="d"></i>比赛</span><span><i class="o e"></i><i class="d e"></i>预计或暂定</span></p>
  ${gt.length?`<details class="gt"><summary>${gt.length} 场不能直接报名，要先晋级</summary><ul>${gt.map(([c,n,w,s])=>`<li><button data-c="${c.id}"><b>${n}</b><span>${w}</span></button></li>`).join('')}</ul></details>`:''}
@@ -128,16 +132,17 @@ let OPT=innerWidth>820;
 /* ── 全部比赛：海图 */
 /* 海图要把 2026、2028 年的场次压到两头 */
 const pxm=d=>{const y=+d.slice(0,4);return y<2027?0:y>2027?100:px(d)};
-let F={q:'',b:'',d:'',o:true,m:0,v:'l'};
+/* o：1 入门，2 推荐，0 全部 */
+let F={q:'',b:'',d:'',o:1,m:0,v:'l'};
 function track(c){return`<span class="tr" aria-hidden="true">${c.s.map(s=>{const a=s[1]&&pxm(s[1]),b=s[2]&&pxm(s[2]),e=s[3]==='est'?' e':'';if(s[2]&&s[2]>'2028'||(!s[2]&&s[1]>'2028'))return'';return`${s[1]&&s[2]&&s[1]<=s[2]&&b-a>1.2?`<i class="l${e}" style="left:${a}%;width:${b-a}%"></i>`:''}${s[1]&&s[1]>'2027'&&s[1]!==s[2]?`<i class="o${e}" style="left:${a}%"></i>`:''}${s[2]&&s[2]>='2027'?`<i class="d${e}" style="left:${b}%"></i>`:''}`}).join('')}</span>`}
 function list(){const n=Object.entries(KIND);main.innerHTML=`<div class="pg night"><div class="w"><h1>${CONTESTS.length} 场比赛，<span class="ph">一条线一场</span></h1><p class="lead">空心是报名截止，实心是比赛。点一条看考什么、适合谁、怎么报名。</p>
- <div class="sift"><input type="search" id="q" placeholder="搜名称，例如 AMC、逻辑" aria-label="搜比赛" value="${esc(F.q)}"><select id="fb" aria-label="年级"><option value="">全部年级</option>${[...Array(12)].map((_,i)=>`<option value="${i+1}" ${F.b==i+1?'selected':''}>${i+1} 年级</option>`).join('')}</select><label><input type="checkbox" id="fo" ${F.o?'checked':''}>只看推荐</label></div>
+ <div class="sift"><input type="search" id="q" placeholder="搜名称，例如 AMC、逻辑" aria-label="搜比赛" value="${esc(F.q)}"><select id="fb" aria-label="年级"><option value="">全部年级</option>${[...Array(12)].map((_,i)=>`<option value="${i+1}" ${F.b==i+1?'selected':''}>${i+1} 年级</option>`).join('')}</select><select id="fo" aria-label="难度范围">${[[1,'只看入门'],[2,'只看推荐'],[0,'全部比赛']].map(([k,n])=>`<option value="${k}" ${+F.o===k?'selected':''}>${n}</option>`).join('')}</select></div>
  <div class="kf" role="group" aria-label="比赛类别"><button data-k="" aria-pressed="${!F.d}">全部</button>${n.map(([k,v])=>`<button data-k="${k}" style="--c:${v.bg};--i:${v.ink}" aria-pressed="${F.d===k}">${v.n}</button>`).join('')}</div></div><div class="w"><div id="ls"></div></div></div>`;lines()}
 const hitM=(c,m)=>{const k='2027-'+String(m).padStart(2,'0');return c.s.some(s=>s[1]?.startsWith(k)||s[2]?.startsWith(k))};
-function lines(){const q=F.q.trim().toLowerCase();const a=CONTESTS.filter(c=>(!q||(c.name+c.full+c.what+isOf(c)+fromOf(c)+KIND[kindOf(c)].n).toLowerCase().includes(q))&&(!F.b||F.b>=c.g[0]&&F.b<=c.g[1])&&(!F.d||kindOf(c)===F.d)&&(!F.o||q||used.has(c.id))&&(!F.m||hitM(c,F.m)))
+function lines(){const q=F.q.trim().toLowerCase();const a=CONTESTS.filter(c=>(!q||(c.name+c.full+c.what+isOf(c)+fromOf(c)+KIND[kindOf(c)].n).toLowerCase().includes(q))&&(!F.b||F.b>=c.g[0]&&F.b<=c.g[1])&&(!F.d||kindOf(c)===F.d)&&(!F.o||q||(F.o==1?BEG:used).has(c.id))&&(!F.m||hitM(c,F.m)))
  .map(c=>{const s=nextS(c.s);return{c,s,k:s?(s[1]&&!gone(s[1])?s[1]:s[2]):'9'}}).sort((x,y)=>(x.k.length===7?x.k+'-99':x.k).localeCompare(y.k.length===7?y.k+'-99':y.k));
  const soon=a.filter(({s})=>s&&s[1]&&s[3]!=='est'&&left(s[1],now)>=0).slice(0,3);
- $('#ls').innerHTML=`<p class="lg"><span><i class="o"></i>报名截止</span><span><i class="d"></i>比赛</span><span><i class="o e"></i><i class="d e"></i>按往年推算</span></p>`+(soon.length?`<h2 class="sr">最近截止</h2><ul class="soon">${soon.map(({c,s})=>`<li><button data-c="${c.id}"><b class="num">${short(s[1])}</b><span><b>${c.name}</b>${inv(c)?'提交':'报名'}截止${wait(s[1])?`，${wait(s[1])}`:''}</span></button></li>`).join('')}</ul>`:'')+`<p class="cnt">${a.length} 场${F.o&&!q?'推荐的比赛':''}${F.m?`，${F.m} 月有报名截止或比赛。<button data-fm="${F.m}">看全年</button>`:'，按最近的日期排。点月份，只看那个月。'}${F.o&&!q?`<button data-all>看全部 ${CONTESTS.length} 场</button>`:''}</p><div class="axis num" role="group" aria-label="只看某个月">${[...Array(12)].map((_,i)=>`<button data-fm="${i+1}" aria-pressed="${F.m===i+1}" aria-label="${i+1} 月">${i+1}</button>`).join('')}</div>`+(a.length?`<ul class="chart">${a.map(({c,s})=>`<li><button class="${c.line}" data-c="${c.id}"><span class="na"><b>${c.name}</b><small>${gs(c)} 年级</small><span>${isOf(c)}</span></span>${track(c)}<span class="nx">${GATE[c.id]?'要先晋级':s?`${s[1]&&!gone(s[1])?(inv(c)?'提交截止':'报名截止'):s[1]?'报名已截止，比赛':'比赛'} <b class="num">${short(s[1]&&!gone(s[1])?s[1]:s[2])}</b>`:'全年或待查'}</span></button></li>`).join('')}</ul>`:'<p class="cnt">没有找到。换个词，或把年级、月份改成“全部”。</p>')}
+ $('#ls').innerHTML=`<p class="lg"><span><i class="o"></i>报名截止</span><span><i class="d"></i>比赛</span><span><i class="o e"></i><i class="d e"></i>按往年推算</span></p>`+(soon.length?`<h2 class="sr">最近截止</h2><ul class="soon">${soon.map(({c,s})=>`<li><button data-c="${c.id}"><b class="num">${short(s[1])}</b><span><b>${c.name}</b>${inv(c)?'提交':'报名'}截止${wait(s[1])?`，${wait(s[1])}`:''}</span></button></li>`).join('')}</ul>`:'')+`<p class="cnt">${a.length} 场${F.o&&!q?F.o==1?'入门比赛':'推荐的比赛':''}${F.m?`，${F.m} 月有报名截止或比赛。<button data-fm="${F.m}">看全年</button>`:'，按最近的日期排。点月份，只看那个月。'}${F.o&&!q?`<button data-all>看全部 ${CONTESTS.length} 场</button>`:''}</p><div class="axis num" role="group" aria-label="只看某个月">${[...Array(12)].map((_,i)=>`<button data-fm="${i+1}" aria-pressed="${F.m===i+1}" aria-label="${i+1} 月">${i+1}</button>`).join('')}</div>`+(a.length?`<ul class="chart">${a.map(({c,s})=>`<li><button class="${c.line}" data-c="${c.id}"><span class="na"><b>${c.name}</b><small>${gs(c)} 年级</small><span>${isOf(c)}</span></span>${track(c)}<span class="nx">${GATE[c.id]?'要先晋级':s?`${s[1]&&!gone(s[1])?(inv(c)?'提交截止':'报名截止'):s[1]?'报名已截止，比赛':'比赛'} <b class="num">${short(s[1]&&!gone(s[1])?s[1]:s[2])}</b>`:'全年或待查'}</span></button></li>`).join('')}</ul>`:`<p class="cnt">${F.o==1&&F.d==='code'?'编程没有入门比赛，要先学一门语言。先从海狸、CAT 开始就好。':F.o==1&&F.d==='make'?'作品和商赛没有放进入门，点上面“看全部”可以找到。':'没有找到。'}换个词，或把年级、月份改成“全部”。</p>`)}
 
 
 /* ── 亲子共学：翻面玩一题 */
@@ -153,11 +158,12 @@ function exam(){const D0=Date.UTC(2027,3,10),N=49,at=d=>{const [y,m,x]=d.split('
 
 function briefing(m){const {due,on}=month(m),gx=GONGXUE[m-1],f1=focus(m).filter(([,it])=>it.length),li=a=>a.map(x=>`<li><button data-c="${x.c.id}"><b class="num">${short(x.d)}</b><span><b>${x.c.name}</b>${x.c.s.length>1&&!/年场$/.test(x.s[0])?` ${x.s[0]}`:''}${left(x.d,now)>=0&&left(x.d,now)<31?`<em>${wait(x.d)}</em>`:''}${x.s[3]==='ok'&&!x.s[5]?'':`<small>${x.s[3]==='ok'?'':ST[x.s[3]]+(x.s[4]?'，':'')}${x.s[4]||''}</small>`}</span></button></li>`).join(''),box=a=>{const y=a.filter(x=>x.pick),n=a.filter(x=>!x.pick);return`<ul class="dl">${li(y)||'<li>推荐的比赛里，这个月没有。</li>'}</ul>`+(n.length?`<details><summary>其他 ${n.length} 场</summary><ul class="dl">${li(n)}</ul></details>`:'')};
  main.innerHTML=`<div class="pg news"><section class="top"><nav class="pk num" aria-label="选月份">${[...Array(12)].map((_,i)=>`<a href="#brief/${i+1}" ${m===i+1?'aria-current="page"':''} aria-label="${i+1} 月">${i+1}</a>`).join('')}</nav><div class="w hd"><i class="num" aria-hidden="true">${m}</i><div><h1>${m} 月赛事简报</h1><p class="say">${LEAD[m]}</p><p class="acts"><button class="btn" data-copy="${m}">复制全文</button><button class="btn line" data-pic="brief" data-n="${m}">存成图片</button></p></div></div><svg class="sw" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--wave)" d="M0 70C160 0 330 0 470 76 620 0 900 -10 1200 40V120H0Z"/><path fill="#fff" d="M0 92C300 124 640 40 1200 84V121H0Z"/></svg></section>
- <div class="w bd"><section class="full"><h2>各年级先看哪一场</h2>${f1.length?'':'<p>这个月没有要准备的比赛。</p>'}<ul class="ff">${f1.map(([n,it])=>`<li><button data-c="${it[0].c.id}"><small>${n}</small><b>${it[0].c.name}</b>${it[0].c.s?`<em>${isOf(it[0].c)}</em>`:''}<span>${nb(say(it[0].c,it[0].txt,m))}</span></button></li>`).join('')}</ul></section>
+ <div class="w bd"><section class="full"><h2>先看哪一场</h2>${f1.length?'':'<p>这个月没有要准备的比赛。</p>'}<ul class="ff">${f1.map(([n,it])=>`<li><button data-c="${it[0].c.id}"><small>${n}</small><b>${it[0].c.name}</b>${it[0].c.s?`<em>${isOf(it[0].c)}</em>`:''}<span>${nb(say(it[0].c,it[0].txt,m))}</span></button></li>`).join('')}</ul></section>
  <section><h2>这个月截止报名</h2>${box(due)}</section><section><h2>这个月比赛</h2>${box(on)}</section>
  <section class="full gxb"><svg style="background:${PAL[m-1][0]}" viewBox="0 0 200 150" aria-hidden="true">${ART[m-1](...artc(m-1))}</svg><div><h2>亲子共学：${gx[1]}</h2><p>${fmt(gx[2],1)}${gx[3]==='ok'?'':'，暂定'}</p><p>${gx[5]}</p></div></section></div></div>`;paint($('.news'),m)}
 
-function detail(id){const c=ALL.get(id);dlg.innerHTML=`<div class="dg"><button class="x" data-x aria-label="关闭">×</button><div class="dh">${c.s?`<svg viewBox="0 0 240 170" style="background:${stampLook(c).bg}" aria-hidden="true">${stampLook(c).art}</svg>`:''}<div>${kchip(c)}<h2 id="dt">${c.name}</h2>${isOf(c)&&isOf(c)!==c.full?`<p class="i3">${isOf(c)}</p>`:''}${c.full&&c.full!==c.name?`<p class="fu">${c.full}</p>`:''}<p class="wt">${c.what}</p></div></div>${TRY[id]?quiz(id):''}<h3>适合</h3><p>${c.fit}</p><h3>不适合</h3><p>${c.not}</p>${c.rule?`<h3>报名条件</h3><p>${c.rule}</p>`:''}
+const nextTo=id=>{const t=onTree(id);if(!t)return'';const L=a=>a.map(x=>`<button data-c="${x}">${ALL.get(x).name}</button>`).join('、');return`<p class="nx2"><b>${t.t}第 ${t.lv} 层</b>${t.prev.length?`<span>之前先考 ${L(t.prev)}</span>`:'<span>没考过也能直接考</span>'}${t.next.length?`<span>考完接着考 ${L(t.next)}</span>`:''}</p>`};
+function detail(id){const c=ALL.get(id);dlg.innerHTML=`<div class="dg"><button class="x" data-x aria-label="关闭">×</button><div class="dh">${c.s?`<svg viewBox="0 0 240 170" style="background:${stampLook(c).bg}" aria-hidden="true">${stampLook(c).art}</svg>`:''}<div>${kchip(c)}<h2 id="dt">${c.name}</h2>${isOf(c)&&isOf(c)!==c.full?`<p class="i3">${isOf(c)}</p>`:''}${c.full&&c.full!==c.name?`<p class="fu">${c.full}</p>`:''}<p class="wt">${c.what}</p></div></div>${TRY[id]?quiz(id):''}${nextTo(id)}<h3>适合</h3><p>${c.fit}</p><h3>不适合</h3><p>${c.not}</p>${c.rule?`<h3>报名条件</h3><p>${c.rule}</p>`:''}
  ${c.s&&c.s.length?`<table><thead><tr><th>轮次</th><th>报名截止</th><th>${id==='ssc'?'开放提交':'比赛'}</th></tr></thead><tbody>${c.s.map(s=>`<tr><td>${s[0]}<small>${ST[s[3]]}${s[4]?'。'+s[4]:''}</small></td><td>${s[1]?day(s[1]):'—'}</td><td>${s[2]?day(s[2]):'—'}</td></tr>`).join('')}</tbody></table>`:''}
  <dl class="fa"><div><dt>年级</dt><dd>${c.g[0]===c.g[1]?c.g[0]:c.g[0]+'–'+c.g[1]} 年级</dd></div><div><dt>方向</dt><dd>${DN2[c.line]}</dd></div>${c.s?`<div><dt>要不要写代码</dt><dd>${c.code===0?'不用':c.code===1?'要':c.code}</dd></div><div><dt>难度</dt><dd>${['','入门','入门以上','中等','较难','很难'][c.lv]}</dd></div><div><dt>语言</dt><dd>${c.lang}</dd></div><div><dt>形式</dt><dd>${c.form}</dd></div>`:''}</dl>${hows(c)}
  <div class="go">${id==='apprep'||id==='apbook'?'<a class="btn" href="#exam">看大考日期</a>':''}${c.src?`<a class="btn" href="${c.src}" target="_blank" rel="noopener">去主办方或报名页</a>`:c.s?'<span class="fu">还没有找到可靠的官方页面</span>':''}</div></div>`;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
@@ -172,39 +178,40 @@ function ics(){const ev=[],skip=new Set(),z=s=>s.replaceAll('-',''),nx=d=>new Da
  if(/MicroMessenger/i.test(navigator.userAgent))return toast('微信里不能存日历，请用浏览器打开');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download=`2027比赛规划-${st.g}年级.ics`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);toast(`存好 ${u.length} 个日期${skip.size?`，没公布的 ${skip.size} 场没放`:''}`);return t}
 const load=f=>new Promise((y,n)=>{if(document.querySelector(`script[src="${f}"]`))return y();const e=document.createElement('script');e.src=f;e.onload=y;e.onerror=n;document.head.append(e)});
-async function picture(k,n){toast('正在画');try{await load('logo.js?v=e3eb7950');await load('poster.js?v=a00a670a');const c=await (k==='year'?posterYear():posterBrief(n)),name=k==='year'?`2027比赛规划-${st.g}年级.png`:`${n}月赛事简报.png`,u=c.toDataURL('image/png');
+async function picture(k,n){toast('正在画');try{await load('logo.js?v=e3eb7950');await load('poster.js?v=c791c99a');const c=await (k==='year'?posterYear():posterBrief(n)),name=k==='year'?`2027比赛规划-${st.g}年级.png`:`${n}月赛事简报.png`,u=c.toDataURL('image/png');
  dlg.className='pic';dlg.innerHTML=`<div class="dg"><button class="x" data-x aria-label="关闭">×</button><h2 id="dt">图片好了</h2><p>手机上长按保存，电脑上点下载。</p><p class="acts"><a class="btn" download="${name}" href="${u}">下载图片</a></p><img alt="${name.replace('.png','')}" src="${u}"></div>`;dlg.showModal();dlg.scrollTop=0;$('#toast').classList.remove('on')}catch(e){console.error(e);toast('没画成，请刷新页面再试')}}
 const save=()=>{try{localStorage.tides2=JSON.stringify(st)}catch{}};
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
 async function copy(t,ok){try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const y=document.execCommand('copy');a.remove();if(!y)return toast('没复制成功，请长按选中再复制')}toast(ok)}
 
-function go(){const h=location.hash.slice(1)||'route',[p,x]=h.split('/'),r=/^g(\d+)-(all|math|cs)(-top)?(?:~([\dbc]+))?$/.exec(p),mm=/^m(\d+)$/.exec(p),n=Math.min(12,Math.max(1,+x||cm));
- if(r&&+r[1]>=1&&+r[1]<=12){st={...st,g:+r[1],d:r[2],t:r[3]?1:0,m:0};const w={};for(const y of (r[4]||'').matchAll(/(\d+)([bc])/g))if(+y[1]<13)w[+y[1]]=y[2]==='b'?1:2;st.w={...st.w,[wk()]:w};save()}
+function go(){const h=location.hash.slice(1)||'home',[p,x]=h.split('/'),r=/^g(\d+)-(all|math|cs)(-up|-top)?(?:~([\dbc]+))?$/.exec(p),mm=/^m(\d+)$/.exec(p),n=Math.min(12,Math.max(1,+x||cm));
+ if(r&&+r[1]>=1&&+r[1]<=12){st={...st,g:+r[1],d:r[2],n:r[3]?1:0,t:r[3]==='-top'?1:0,m:0};const w={};for(const y of (r[4]||'').matchAll(/(\d+)([bc])/g))if(+y[1]<13)w[+y[1]]=y[2]==='b'?1:2;st.w={...st.w,[wk()]:w};save()}
  if(dlg.open)dlg.close();stopSea();stopHi();document.body.classList.remove('lt');
- const pg={all:list,family,exam,...(SHOW_COURSE?{course}:{}),brief:()=>briefing(n)}[p],cur=pg?p:'route';
+ const pg={all:list,family,exam,...(SHOW_COURSE?{course}:{}),brief:()=>briefing(n)}[p],cur=pg?p:p==='home'||!st.g?'home':'route';HOME=cur==='home';
  document.body.dataset.p=cur;pg?pg():route(mm?Math.min(12,Math.max(1,+mm[1])):st.m||cm);
  if(cur==='all'||cur==='exam'||cur==='brief'&&PAL[n-1][6]==='#FFFFFF')document.body.classList.add('lt');
  $('#nav').innerHTML=TABS.map(([k,t])=>`<a href="#${k}" ${k===cur?'aria-current="page"':''}>${t}</a>`).join('');document.querySelectorAll('footer nav a').forEach(a=>a.hash==='#'+cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
 addEventListener('hashchange',go);
 /* 第一次选好年级：旗升到桅顶，船开进这个月 */
-const board=(g,b)=>{stopHi();st.g=g;st.m=0;save();fly(b,()=>{const f=()=>{route(cm);main.focus({preventScroll:true});toast('拖小船换月，点旗子换年级')};const r=$('.voy');if(r)setFlag(r,g);calm()?f():setTimeout(()=>{if($('.sea.intro'))f()},420)})};
+const board=(g,b)=>{stopHi();flying=1;st.g=g;if(g<10)st.t=0;st.m=0;save();fly(b,()=>{const f=()=>{history.pushState(null,'','#route');go();main.focus({preventScroll:true});toast('拖小船换月，点旗子换年级')};const r=$('.voy');if(r)setFlag(r,g);calm()?f():setTimeout(()=>{if($('.sea.intro'))f()},420)})};
 addEventListener('click',e=>{if(e.target===dlg)return dlg.close();const t=e.target.closest('button,[data-x]');if(!t)return;const D=t.dataset,has=k=>k in D;
- if(has('o'))return answer(t);if(has('c')){dlg.className='';return detail(D.c)}if(has('x'))return dlg.close();if(has('hoist')){if(performance.now()-dragged<250)return;if(!st.g){$('.bunt').classList.remove('hi');void $('.bunt').offsetWidth;$('.bunt').classList.add('hi');return $('.bunt').scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'})}return hoist(!$('.hoist').classList.contains('on'))}
- if(has('g')&&!st.g)return board(+D.g,t);
+ if(has('o'))return answer(t);if(has('c')){dlg.className='';return detail(D.c)}if(has('x'))return dlg.close();if(has('hoist')){if(performance.now()-dragged<250)return;if(atHome()){$('.bunt').classList.remove('hi');void $('.bunt').offsetWidth;$('.bunt').classList.add('hi');return $('.bunt').scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'})}return hoist(!$('.hoist').classList.contains('on'))}
+ if(has('totree'))return $('#trees').scrollIntoView({behavior:calm()?'auto':'smooth'});
+ if(has('g')&&atHome())return board(+D.g,t);
  if(has('g')){const g=+D.g;if(g===st.g)return hoist(false);return fly(t,()=>{setG(g);$('.flag').focus({preventScroll:true})})}
- if(has('d')||has('t')){const k=has('d')?'d':'t';st[k]=k==='d'?D.d:+D.t;save();route(Math.min(st.m||cm,maxM()));return $(`.flt [data-${k}="${D[k]}"]`).focus({preventScroll:true})}
+ if(has('d')||has('t')||has('lvl')){const k=has('d')?'d':has('t')?'t':'lvl';if(k==='lvl')st.n=+D.lvl;else st[k]=k==='d'?D.d:+D.t;save();route(Math.min(st.m||cm,maxM()));return $(`.flt [data-${k}="${D[k]}"]`).focus({preventScroll:true})}
  if(has('w')){const m=st.m,w={...wm()};if(+D.w)w[m]=+D.w;else delete w[m];st.w={...st.w,[wk()]:w};save();return refit(()=>{const r=$('.voy');if(!r||st.m!==m)return;const x=maxM()-1;fill(r,m,x);$('.below .w').innerHTML=chart(x);const s=$(`.ms [data-m="${m}"] small`);s.textContent=nameAt(m,x);fill(r,m,x);$('.act .btn').focus({preventScroll:true})})}
  if(has('m')){sailTo(+D.m);if(has('up'))scrollTo({top:0,behavior:calm()?'auto':'smooth'});return}if(has('turn'))return sailTo(seaMonth()+ +D.turn);
  if(has('kd')){KD=D.kd;kinds();return $(`[data-kd="${KD}"]`).focus({preventScroll:true})}
- if(has('kall')){F={...F,d:D.kall,o:false,q:'',b:'',m:0};location.hash='all';return}
+ if(has('kall')){F={...F,d:D.kall,o:0,q:'',b:'',m:0};location.hash='all';return}
  if(has('k')){F.d=D.k;document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===F.d));return lines()}
- if(has('all')){F.o=false;$('#fo').checked=false;return lines()}if(has('fm')){F.m=F.m===+D.fm?0:+D.fm;return lines()}
+ if(has('all')){F.o=0;$('#fo').value='0';return lines()}if(has('fm')){F.m=F.m===+D.fm?0:+D.fm;return lines()}
  if(has('flip')){const li=t.closest('li'),on=li.classList.toggle('on'),[a,b]=li.children;a.inert=on;b.inert=!on;return(on?b:a).querySelector('.btn').focus({preventScroll:true})}
  if(has('ans')){const b=t.closest('.bk');b.querySelector('.an').hidden=false;t.remove();return b.querySelector('.btn').focus({preventScroll:true})}
  if(has('pic'))return picture(D.pic,+D.n);if(has('ics'))return ics();if(has('copy'))return copy(brief(+D.copy),'简报已复制');
- if(has('share'))return copy(location.href.split('#')[0]+`#g${st.g}-${st.d}${topG()?'-top':''}${Object.keys(wm()).length?'~'+Object.entries(wm()).map(([m,k])=>m+' bc'[k]).join(''):''}`,'链接已复制，打开就是这份安排')});
+ if(has('share'))return copy(location.href.split('#')[0]+`#g${st.g}-${st.d}${topG()?'-top':st.n?'-up':''}${Object.keys(wm()).length?'~'+Object.entries(wm()).map(([m,k])=>m+' bc'[k]).join(''):''}`,'链接已复制，打开就是这份安排')});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.hoist.on')&&!dlg.open)hoist(false)});
 addEventListener('pointerdown',e=>{if($('.hoist.on')&&!e.target.closest('.hoist,.flag'))hoist(false)});
 addEventListener('toggle',e=>{if(e.target.matches?.('.yc details'))OPT=e.target.open},true);
-addEventListener('input',e=>{const k={q:'q',fb:'b',fo:'o'}[e.target.id];if(!k)return;F[k]=k==='o'?e.target.checked:e.target.value;lines()});
+addEventListener('input',e=>{const k={q:'q',fb:'b',fo:'o'}[e.target.id];if(!k)return;F[k]=k==='o'?+e.target.value:e.target.value;lines()});
 $('#chk').textContent=fmt(CHECKED);go();

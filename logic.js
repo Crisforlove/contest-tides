@@ -8,8 +8,9 @@ const GATE=window.GATE={aime:'AMC10 或 AMC12 过了分数线才能参加',usamo
 const LATE=window.LATE={acsl:['ACSL 后三轮','上一年 12 月过了资格轮才能报'],bmo:['BMO 第二轮','上一年第一轮获奖才能报'],pumac:0};
 const canGo=window.canGo=(id,m)=>!!all.get(id).s&&!GATE[id]&&!(id in LATE&&m<9);
 /* 9 月升一个年级 */
-window.pick=(grade,dir,m,top)=>{const g=m>=9?grade+1:grade;if(g>12)return{g,grad:1,items:[]};
- const band=bandOf(g,top),items=[];let lead=0;
+/* beg＝入门：不分年级段，都走 ROUTE.S */
+window.pick=(grade,dir,m,top,beg)=>{const g=m>=9?grade+1:grade;if(g>12)return{g,grad:1,items:[]};
+ const band=beg?'S':bandOf(g,top),items=[];let lead=0;
  for(const [id,txt,only] of window.ROUTE[band][m]){const c=all.get(id);
   if(only&&(g<only[0]||g>only[1])||g<c.g[0]||g>c.g[1])continue;
   if(dir!=='all'&&c.line!=='both'&&c.line!==dir)continue;
@@ -33,7 +34,7 @@ window.month=m=>{const due=[],on=[];for(const c of C)for(const s of c.s){if(inM(
  const o=(a,b)=>(a.d.length>7?a.d:a.d+'-99').localeCompare(b.d.length>7?b.d:b.d+'-99');return{due:due.sort(o),on:on.sort(o)}};
 const seg=[['1–3 年级',2,0],['4–5 年级',5,0],['6–7 年级',6,0],['8–9 年级',8,0],['10–12 年级',11,0]];
 /* 简报直接按当月所在年级说话，不做升级换算 */
-window.focus=m=>seg.map(([n,g])=>{const it=window.pick(m>=9?g-1:g,'all',m,0).items;return[n,it]});
+window.focus=m=>[['第一次参加',window.pick(5,'all',m,0,1).items],...seg.map(([n,g])=>{const it=window.pick(m>=9?g-1:g,'all',m,0).items;return[n,it]})];
 window.brief=m=>{const {due,on}=window.month(m),gx=window.GONGXUE[m-1],nx=m<12?window.month(m+1).due.filter(x=>x.pick).slice(0,4):[];
  const ln=x=>`${window.short(x.d)}　${x.c.name}${x.c.s.length>1&&!/年场$/.test(x.s[0])?`（${x.s[0]}）`:''}${x.s[5]?`　${x.s[4]}`:''}${x.s[3]==='est'?`　预计，${x.s[4]||'日期没公布'}`:x.s[3]==='plan'?'　暂定':''}`;
  const P=a=>a.filter(x=>x.pick).map(ln).join('\n')||'这个月没有';
