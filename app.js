@@ -53,7 +53,7 @@ function answer(b){const z=b.closest('.qz'),[,,k,why]=TRY[z.dataset.quiz],a=z.qu
 let KD='math';
 const reco=k=>CONTESTS.filter(c=>used.has(c.id)&&!GATE[c.id]&&kindOf(c)===k).sort((a,b)=>!!TRY[b.id]-!!TRY[a.id]);
 function kinds(){const e=$('#kinds');if(!e)return;const K=KIND[KD],q=K.q;e.style.cssText=`--bg:${K.bg};--ik:${K.ink}`;e.className=K.ink==='#FFFFFF'?'kds dk2':'kds';
- e.innerHTML=`<div class="w"><h2><span class="ph">这些比赛考什么？</span><span class="ph">先玩一题</span></h2><div class="kt" role="group" aria-label="比赛类别">${Object.entries(KIND).map(([k,v])=>`<button data-kd="${k}" aria-pressed="${k===KD}">${v.n}</button>`).join('')}</div>
+ e.innerHTML=`<div class="w"><h2><span class="ph">这些比赛考什么？</span><span class="ph">先玩一题</span></h2><div class="kt" role="group" aria-label="比赛类别">${Object.entries(KIND).filter(([k])=>reco(k).length).map(([k,v])=>`<button data-kd="${k}" aria-pressed="${k===KD}">${v.n}</button>`).join('')}</div>
  <div class="kp"><svg viewBox="0 0 240 170" aria-hidden="true">${q?TRY[q][4]:stampLook(ALL.get('ssc')).art}</svg><div><p class="ks">${K.s}</p>${q?quiz(q):'<h3 class="mk">做一个能用的小应用、一件发明，或者一个小游戏，再讲清楚为什么做它。</h3><p>适合不爱考试、喜欢动手的孩子。</p>'}</div></div>
  <p><button class="btn" data-kall="${KD}">看全部 ${CONTESTS.filter(c=>kindOf(c)===KD).length} 场${K.n}比赛</button></p></div>`}
 const card=c=>{const s=nextS(c.s),due=s&&s[1]&&!gone(s[1]),v=s&&(due?s[1]:s[2]);return`<button data-c="${c.id}"><b>${c.name}</b><span>${isOf(c)}</span><small>${gs(c)} 年级${v?`，${due?(inv(c)?'提交截止':'报名截止'):'比赛'} ${short(v)}${Q[s[3]]?`（${Q[s[3]]}）`:''}`:''}</small></button>`};
@@ -140,7 +140,7 @@ let OPT=innerWidth>820;
 /* o：1 入门，2 推荐，0 全部 */
 let F={ff:'',fj:'',q:'',b:'',d:'',o:1,m:0,v:'l'};
 function list(){const n=Object.entries(KIND);main.innerHTML=`<div class="pg night"><div class="w"><h1>${CONTESTS.length} 场比赛，<span class="ph">一个月一个月看</span></h1><p class="lead">放在最近一个日子的那个月。点一场，看考什么、适合谁、怎么报名。</p>
- <div class="pan"><h2 id="p-d">考什么</h2><div class="kt8" role="group" aria-labelledby="p-d">${[['',{n:'都看',s:'五类放在一起'}],...n].map(([k,v])=>`<button data-f="d" data-v="${k}" style="--c:${v.bg||'#FFFFFF'};--i:${v.ink||'#012033'}">${dinghy(LITE[v.bg]||v.bg||'#FFFFFF','#FFA55F')}<b>${v.n}</b><small>${v.s}</small><i class="n"></i></button>`).join('')}</div>
+ <div class="pan"><h2 id="p-d">考什么</h2><div class="kt8" role="group" aria-labelledby="p-d">${[['',{n:'都看',s:'六类放在一起'}],...n].map(([k,v])=>`<button data-f="d" data-v="${k}" style="--c:${v.bg||'#FFFFFF'};--i:${v.ink||'#012033'}">${dinghy(LITE[v.bg]||v.bg||'#FFFFFF','#FFA55F')}<b>${v.n}</b><small>${v.s}</small><i class="n"></i></button>`).join('')}</div>
  ${optRow('几年级','b',[['','不限'],...M12.map(g=>[g,g])],'gr8')}
  <div class="rw8">${optRow('难度','o',[[1,'入门，没考过也能考'],[2,'推荐，我们挑过的'],[0,'全部']])}<input type="search" id="q" placeholder="知道名字就直接搜" aria-label="搜比赛" value="${esc(F.q)}"></div>
  <details ${innerWidth>820||F.ff||F.fj?'open':''}><summary>更多：个人或团体，兴趣或严肃</summary><div>${optRow('怎么考','ff',[['','都行'],['p','个人赛'],['t','团体赛']])}${optRow('性质','fj',[['','都行'],['f','兴趣'],['s','严肃']],'','只分数学赛')}</div></details></div></div><div id="ls"></div></div>`;lines()}
