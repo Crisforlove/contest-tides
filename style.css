@@ -290,3 +290,4 @@ footer nav{max-width:1176px;margin:0 auto 10px;display:flex;flex-wrap:wrap;gap:6
 .cnt small{font-weight:400;font-size:.95rem}[data-p=all] .acts{padding:14px 0 60px}[data-p=all] .acts .btn{background:var(--sun);color:var(--navy)}
 @media(min-width:821px){.flt{top:66px}}@media(max-width:820px){.flt{margin-top:5px}}@media(min-width:821px) and (max-width:1180px){.pic .pkb em{display:none}}
 @media(min-width:821px) and (max-width:1100px){.kt8{grid-template-columns:repeat(4,1fr)}}@media(max-width:820px){.kt8 button:first-child{grid-column:span 2}}
+.t-cs .br:nth-last-child(1){background:#F8B49A}.t-cs.col .br:not(.main) .tw2 .lf b{font-size:.84rem;word-break:normal;overflow-wrap:anywhere}
