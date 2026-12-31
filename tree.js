@@ -21,7 +21,7 @@ window.onTree=id=>{for(const k in TREES){const T=TREES[k];for(const [n,r] of T.r
 /* 两组分类可以一起选：个人／团体，兴趣／严肃 */
 const S={fo:'',mo:'',co:''};
 window.inCo=id=>GONGXUE.find(g=>g[4].includes(id));
-const pickBar=()=>`<div class="pkb">${[['fo','怎么考',[['p','个人赛'],['t','团体赛']]],['mo','什么性质',[['f','兴趣'],['s','严肃']]],['co','亲子共学',[['1','亲子共学']]]].map(([g,n,a])=>`<div role="group" aria-label="${n}">${a.map(([v,t])=>`<button data-tf="${g}" data-v="${v}" class="m-${v}" aria-pressed="${S[g]===v}">${t}</button>`).join('')}</div>`).join('')}<p class="key"><i class="q-f"></i>兴趣<i class="q-fs"></i>都算<i class="q-s"></i>严肃<i class="dbl"></i>团体赛</p><p role="status"></p></div>`;
+const pickBar=()=>`<div class="pkb">${[['fo','怎么考',[['p','个人赛'],['t','团体赛']]],['mo','性质',[['f','兴趣'],['s','严肃']]],['co','亲子共学',[['1','亲子共学']]]].map(([g,n,a])=>`<div role="group" aria-label="${n}">${g==='co'?'':`<em>${n}</em>`}${a.map(([v,t])=>`<button data-tf="${g}" data-v="${v}" class="m-${v}" aria-pressed="${S[g]===v}">${t}</button>`).join('')}</div>`).join('')}<p class="key"><i class="q-f"></i>兴趣<i class="q-fs"></i>都算<i class="q-s"></i>严肃<i class="dbl"></i>团体赛</p><p role="status"></p></div>`;
 const fit=c=>(!S.fo||formOf(c).includes(S.fo))&&(!S.mo||moodOf(c).includes(S.mo))&&(!S.co||inCo(c.id));
 window.sift=(g,v)=>{if(g)S[g]=S[g]===v?'':v;const e=document.querySelector('.t-math');if(!e)return;e.querySelectorAll('[data-tf]').forEach(b=>b.setAttribute('aria-pressed',S[b.dataset.tf]===b.dataset.v));
  let n=0;e.querySelectorAll('.lf').forEach(b=>{const y=fit(ALL.get(b.dataset.c));n+=y;b.classList.toggle('dim',!y)});
