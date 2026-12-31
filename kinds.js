@@ -7,7 +7,7 @@ math:{n:'数学',s:'算数、图形、找规律',bg:d,ink:'#FFFFFF',alt:['#1259A
 ct:{n:'计算思维',s:'多数不用写代码，考计算机怎么想问题',bg:y,ink:n,alt:[y],q:'bebras'},
 code:{n:'编程',s:'写出能运行的程序',bg:o,ink:n,alt:[o,p],q:'usaco'},
 logic:{n:'逻辑和语言',s:'只靠推理，不用背公式',bg:t,ink:'#FFFFFF',alt:[t],q:'ilo'},
-make:{n:'作品和项目',s:'不考试，交一件自己做的东西',bg:'#CED7BC',ink:n,alt:['#CED7BC','#FCBFA3'],q:''}};
+make:{n:'作品和商赛',s:'不考试，交一件自己做的东西',bg:'#CED7BC',ink:n,alt:['#CED7BC','#FCBFA3'],q:''}};
 const K={ct:'cat bebras ukcc acsl cos',logic:'ilo lingo',make:'ssc swiftcn technovation igem aichuang aiart roblox gamegala songqingling icc whartoninvest trading'};
 window.kindOf=c=>{for(const x in K)if(K[x].split(' ').includes(c.id))return x;return c.line==='math'?'math':'code'};
 const F={美国:'amc8 amc10 amc12 aime usamo moems mathleague ccl arml pumac smt mmaths bmmt bmt jhmt acsl usaco usaaio calico picoctf ssc whartonds whartoninvest kaggle codequest technovation trading',英国:'jmc jmo imc ukmtoly smc mcgmog bmo ukcc',加拿大:'gauss pcf fgh euclid csmc ctmc teamup cjmc clmc comc cmoca ccc',澳大利亚:'amcau aimoau amo',新加坡:'seamo sasmo smkc smo simoc cos',中国:'huashu xiwang chsml cmocn csp noip noi noai xinxi aichuang aiart swiftcn roblox songqingling lingo',中国香港:'zijing huaxia gangao imohkc',北美:'cml'};

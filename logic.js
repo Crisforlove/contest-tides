@@ -2,14 +2,21 @@
 (()=>{
 const C=window.CONTESTS,L=window.LEARN,all=window.ALL=new Map([...C,...L].map(c=>[c.id,c]));
 const bandOf=window.bandOf=(g,top)=>g<=5?'A':g<=7?'B':g<=9?'C':top&&g>=11?'E':'D';
+/* 不能直接报名的：要先晋级、受邀或入选。不进推荐，单独列出来 */
+const GATE=window.GATE={aime:'AMC10 或 AMC12 过了分数线才能参加',usamo:'AIME 成绩够高才会受邀',noip:'要有 CSP-S 成绩',noi:'进省队才能参加',cmocn:'进省队才能参加',imo:'进国家队才能参加',ioi:'进国家队才能参加'};
+/* 上半年的场次只给去年晋级或已经报名的人，新报名要等秋冬 */
+const LATE=window.LATE={acsl:['ACSL 后三轮','上一年 12 月过了资格轮才能报'],bmo:['BMO 第二轮','上一年第一轮获奖才能报'],pumac:0};
+const canGo=window.canGo=(id,m)=>!!all.get(id).s&&!GATE[id]&&!(id in LATE&&m<9);
 /* 9 月升一个年级 */
 window.pick=(grade,dir,m,top)=>{const g=m>=9?grade+1:grade;if(g>12)return{g,grad:1,items:[]};
- const band=bandOf(g,top),items=[];
+ const band=bandOf(g,top),items=[];let lead=0;
  for(const [id,txt,only] of window.ROUTE[band][m]){const c=all.get(id);
   if(only&&(g<only[0]||g>only[1])||g<c.g[0]||g>c.g[1])continue;
   if(dir!=='all'&&c.line!=='both'&&c.line!==dir)continue;
+  /* lead＝原路线这个月排第一的；是比赛才算推荐 */
+  lead||=id;if(!canGo(id,m))continue;
   items.push({c,txt});if(items.length===3)break}
- return{g,band,items}};
+ return{g,band,items,lead}};
 /* 家长把可选的换上帆：w 是 {月: 第几件}，把那件挪到最前 */
 window.swapped=(items,k)=>k&&items[k]?[items[k],...items.filter((_,i)=>i!==k)]:items;
 /* 离某天还有几天；只写到月的日期不算 */
@@ -30,5 +37,5 @@ window.focus=m=>seg.map(([n,g])=>{const it=window.pick(m>=9?g-1:g,'all',m,0).ite
 window.brief=m=>{const {due,on}=window.month(m),gx=window.GONGXUE[m-1],nx=m<12?window.month(m+1).due.filter(x=>x.pick).slice(0,4):[];
  const ln=x=>`${window.short(x.d)}　${x.c.name}${x.c.s.length>1&&!/年场$/.test(x.s[0])?`（${x.s[0]}）`:''}${x.s[5]?`　${x.s[4]}`:''}${x.s[3]==='est'?`　预计，${x.s[4]||'日期没公布'}`:x.s[3]==='plan'?'　暂定':''}`;
  const P=a=>a.filter(x=>x.pick).map(ln).join('\n')||'这个月没有';
- return `泛编程｜${m} 月赛事简报\n\n${window.LEAD[m]}\n\n【先做哪一件】\n${window.focus(m).map(([n,it])=>`${n}：${it[0].c.name}${it[0].c.s&&window.isOf?`（${window.isOf(it[0].c)}）`:''}。${window.say(it[0].c,it[0].txt,m)}。`).join('\n')}\n\n【这个月截止报名】\n${P(due)}\n\n【这个月比赛】\n${P(on)}\n\n【亲子共学】\n${gx[1]}\n时间：${window.fmt(gx[2],1)}${gx[3]==='ok'?'':'，暂定'}\n${gx[5]}${nx.length?`\n\n【下个月要报名】\n${nx.map(ln).join('\n')}`:''}\n\n日期核对于 ${window.CHECKED.replaceAll('-','.')}，报名前请再看一眼主办方通知。`};
+ return `泛编程｜${m} 月赛事简报\n\n${window.LEAD[m]}\n\n【先看哪一场】\n${window.focus(m).filter(([,it])=>it.length).map(([n,it])=>`${n}：${it[0].c.name}${it[0].c.s&&window.isOf?`（${window.isOf(it[0].c)}）`:''}。${window.say(it[0].c,it[0].txt,m)}。`).join('\n')||'这个月没有要准备的比赛'}\n\n【这个月截止报名】\n${P(due)}\n\n【这个月比赛】\n${P(on)}\n\n【亲子共学】\n${gx[1]}\n时间：${window.fmt(gx[2],1)}${gx[3]==='ok'?'':'，暂定'}\n${gx[5]}${nx.length?`\n\n【下个月要报名】\n${nx.map(ln).join('\n')}`:''}\n\n日期核对于 ${window.CHECKED.replaceAll('-','.')}，报名前请再看一眼主办方通知。`};
 })();
