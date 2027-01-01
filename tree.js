@@ -1,88 +1,92 @@
-/* 两棵比赛树：从左往右越来越难。层数看考过没有，不看几年级。网页、存图和 PPT 共用，改树只改 TREES。 */
+/* 路线和五级台阶。数学按 7 个国家和地区，计算机按 12 个职业；计算机的前三级（逻辑、原理、编程）是共用的。
+   改路线只改 PATHS。stops：[赛事, 建议几年级, 1＝旁枝, 指定月份]；没有赛事对象的活动写成 [{t,n,src,m,lv}, 年级, 1]。月份从 data.js 读 */
 (()=>{
 window.FIRST={math:['kangaroo','cml','mathleague','zijing'],cs:['bebras','cat','ilo','acsl']};
-window.TREES={
-math:{t:'数学树',say:'从最低的枝开始，越往外越难。',say2:'从上往下，越来越难。点叶子看详情。',
- trunk:[['第一层，入门','没考过，就从这里开始',FIRST.math],['第二层，再进一步','考过一两场，多为 6–7 年级',['amcau','seamo','sasmo']]],
- cols:[['第三层','和 AMC8 差不多'],['第四层','和 AMC10 差不多'],['第五层','和 AMC12 差不多']],
- rows:[['美国',['amc8','amc10','amc12']],['英国',['jmc','imc','smc']],['加拿大，滑铁卢大学',['gauss','pcf','euclid']],['加拿大，数学会',['cjmc','clmc','comc']],['澳大利亚',['','aimoau','']],['新加坡',['','','smo']],['中国',['huashu','','chsml']],['团体赛，和队友一起考',['bmmt','ctmc','arml pumac smt']]],
- up:['aime','usamo','bmo','cmoca','amo','cmocn','imo']},
-cs:{t:'计算机树',say:'先考海狸或 CAT，再选一枝往上。',say2:'先考海狸或 CAT，再选一枝往下看。',
- trunk:[['第一层，入门','没学过编程也能考',['bebras','cat']]],
- cols:[['第二层','考过一两场'],['第三层','考过第二层再来'],['第四层','已经很熟']],
- rows:[['逻辑和原理，主推',['ilo acsl jaio','lingo wpf turing','cipher'],1],['编程，要写程序',['ukcc cos gesp','calico teamscode mbit picoctf ccc csp','usaco noai battlecode']],['机器人，组队上场',['fll','vex wro','']]],
- up:['noip','noi','ioi','ioai','robocup']}};
-/* 入门：树上前两层，编程那枝不算 */
-window.BEG=new Set([...FIRST.math,...FIRST.cs,...TREES.math.trunk[1][2]]);
-/* 同一根枝上的前一场、后一场 */
-window.onTree=id=>{for(const k in TREES){const T=TREES[k];for(const [n,r] of T.rows){const s=r.map(x=>x?x.split(' '):[]),i=s.findIndex(x=>x.includes(id));if(i<0)continue;
-  return{t:T.t,lv:T.trunk.length+i+1,next:s.slice(i+1).find(x=>x.length)||[],prev:s.slice(0,i).reverse().find(x=>x.length)||T.trunk.at(-1)[2]}}
-  const j=T.trunk.findIndex(l=>l[2].includes(id));if(j>=0)return{t:T.t,lv:j+1,next:T.trunk[j+1]?.[2]||T.rows.flatMap(([,r,main])=>k==='math'||main?(r[0]||'').split(' ').filter(Boolean):[]),prev:T.trunk[j-1]?.[2]||[]}}return null};
-/* 两组分类可以一起选：个人／团体，兴趣／严肃 */
-const S={fo:'',mo:'',co:''};
+/* 入门：没考过也能直接报的，每月推荐的入门路线从这里挑 */
+window.BEG=new Set([...FIRST.math,...FIRST.cs,'amcau','seamo','sasmo']);
+const G=u=>'https://mp.weixin.qq.com/s/'+u;
+window.PATHS=[
+{k:'us',tree:'math',n:'美国',say:'AMC8、AMC10、AMC12 都能直接报。AIME 和 USAMO 是考得好才有的下一站。',stops:[['kangaroo',2],['cml',4],['mathleague',5,1],['amc8',6],['bmmt',8,1],['amc10',9],['aime',9],['amc12',11],['usamo',11]]},
+{k:'uk',tree:'math',n:'英国',say:'初、中、高三级，每级考完都有一场写过程的进阶轮。',stops:[['kangaroo',3],['jmc',6],['jmo',7],['imc',9],['ukmtoly',9],['smc',11],['bmo',11]],gap:'英国主办方没有难度 1 的比赛，用袋鼠开头。'},
+{k:'ca',tree:'math',n:'加拿大',say:'滑铁卢大学和加拿大数学会各办一套，可以合在一起走。滑铁卢的要由学校报名。',stops:[['kangaroo',3],['gauss',7],['cjmc',8],['clmc',9],['pcf',9],['fgh',10,1],['comc',11],['cmoca',11],['euclid',11]],gap:'加拿大主办方没有难度 1、2 的比赛，用袋鼠开头。'},
+{k:'au',tree:'math',n:'澳大利亚',say:'前面很宽松，后面直接跳到要写推理的 AIMO。',stops:[['kangaroo',2],['amcau',4],['aimoau',9],['amo',11]],gap:'这条线没有难度 3 的比赛，可以用美国的 AMC8 补上。'},
+{k:'sg',tree:'math',n:'新加坡',say:'小学选择多，中学以后只剩一场分量重的 SMO，面向在新加坡上学的学生。',stops:[['kangaroo',2],['sasmo',4],['seamo',5],['simoc',5,1],['smo',9]],gap:'难度 4 没有新加坡的比赛，可以用美国的 AMC10 补上。'},
+{k:'cn',tree:'math',n:'中国内地',say:'走国内学籍的路线，高中联赛是分水岭。',stops:[['kangaroo',2],['xiwang',4],['huashu',6],['chsml',11,0,9],['cmocn',11],['imo',11]],gap:'难度 4 没有固定的全国比赛，可以用美国的 AMC10 补上。'},
+{k:'hk',tree:'math',n:'中国香港',say:'小学多轮次，中学走港队选拔，选拔只收香港学籍。',stops:[['zijing',3],['huaxia',4],['gangao',5],['imohkc',10],['imo',11]],gap:'难度 3、4 没有固定的香港比赛，可以用 AMC8、AMC10 补上。'},
+{k:'ceo',n:'创业 CEO',say:'把身边的问题做成别人愿意用的东西。',stops:[['hackem',9],['diamond',10],['advx',10],['pennapps',11]]},
+{k:'art',n:'AI 艺术家',say:'用 AI 画画、做视频、讲故事。',stops:[['aiart',6],['waicy',7],['aigchk',9]]},
+{k:'ds',n:'数据科学家',say:'从数据里找规律，数学要扎实。',stops:[['whartonds',10],['noai',10],['kaggle',11],['usaaio',11,1],['ioai',11]]},
+{k:'pm',n:'产品经理',say:'想清楚别人要什么，再做出来。',stops:[['technovation',7],['castic',9],['ssc',10]]},
+{k:'sec',n:'网络攻防专家',say:'找漏洞、补漏洞，先会守再会攻。',stops:[['picoctf',8],['cyberpat',9],['ncl',11]]},
+{k:'algo',n:'算法研究员',say:'写程序解难题，和数学最近的一个方向。',stops:[['usaco',8],['noip',10],['noi',10],['ioi',11]]},
+{k:'quant',n:'量化精算师',say:'用数学和程序看金融，数学成绩最要紧。',stops:[['whartoninvest',10],['trading',11]]},
+{k:'game',n:'游戏创作者',say:'写程序，也要会讲故事、懂好玩。',stops:[['gamegala',7],['roblox',8],['battlecode',10],[{t:'卡内基梅隆游戏学院',n:'夏校，六周做一个游戏，要满 16 岁',src:G('EbdtzvGSPEeBd-OTdK87TQ'),m:6,lv:5},11]]},
+{k:'ux',n:'交互设计师',say:'让东西好看，更要好用。',stops:[['sgadesign',7],['apai',8],['swiftcn',9]]},
+{k:'bio',n:'基因分析师',say:'用程序读懂生物数据。',stops:[[{t:'RNA 研究所生物信息夏令营',n:'线上四周，高中生可报',src:G('WwW9JNz7yiYBKOUtefbEKg'),m:7,lv:4},10],[{t:'卡内基梅隆计算生物学夏校',n:'四周实验加编程，要满 16 岁',src:G('WwW9JNz7yiYBKOUtefbEKg'),m:6,lv:4},11],['igem',12]]},
+{k:'hw',n:'智能硬件极客',say:'让机器人和小设备自己动起来。',stops:[['fll',7],['vex',7],['icc',8],['aichuang',8],['wro',9],['robocup',10]]},
+{k:'chain',n:'区块链工程师',say:'密码学加编程，中学生能报的比赛不多。',stops:[['scodex',10],['ibcol',11]],gap:'这个方向好几场比赛要求成年，这里只列中学生能报的。'},
+].map(p=>({tree:'cs',...p}));
+/* 计算机方向共用的前三层 */
+const TIER=[['bebras','cat'],['acsl','ilo','lingo','turing','wpf'],['ukcc','gesp','calico','ccc','csp']];
+const TN=['逻辑','原理','编程'],TS=['不写代码，先看孩子喜不喜欢。挑一场就行。','弄懂计算机怎么表示、怎么推理，还是不写代码。','学一门语言，把想法写出来，为后面的方向打底。'];
+const TP=TIER.map((t,i)=>({k:'t'+(i+1),tree:'cs',tier:i+1,n:TN[i],say:TS[i],stops:t.map(id=>[id])}));
+window.inTier=id=>{const i=TIER.findIndex(t=>t.includes(id));return i<0?null:TP[i]};
+const find=k=>PATHS.find(p=>p.k===k)||TP.find(p=>p.k===k);
+const BASE=[['bebras',3],['acsl',5],['ukcc',6]];
+const mon=d=>+d.slice(5,7);
+/* 这一站在几月：取比赛日；只有截止日的取截止日 */
+const when=c=>{const a=c.s.filter(s=>GATE[c.id]||!s[5]),s=a.find(s=>s[2]&&s[0]!=='团体赛')||a[0];return s?mon(s[2]||s[1]):0};
+window.stopsOf=p=>[...(p.tree==='cs'&&!p.tier?BASE:[]),...p.stops].map(([x,g,side,m0])=>{if(typeof x!=='string')return{act:x,zh:x.t,nm:'',g,m:x.m,lv:x.lv,side};const c=ALL.get(x);return{id:x,c,zh:zhOf(c),nm:c.name,g,m:m0||when(c),lv:lvOf(c),side,gx:!!inCo(x)}});
 window.inCo=id=>GONGXUE.find(g=>g[4].includes(id));
-const pickBar=()=>`<div class="pkb">${[['fo','怎么考',[['p','个人赛'],['t','团体赛']]],['mo','性质',[['f','兴趣'],['s','严肃']]],['co','亲子共学',[['1','亲子共学']]]].map(([g,n,a])=>`<div role="group" aria-label="${n}">${g==='co'?'':`<em>${n}</em>`}${a.map(([v,t])=>`<button data-tf="${g}" data-v="${v}" class="m-${v}" aria-pressed="${S[g]===v}">${t}</button>`).join('')}</div>`).join('')}<p class="key"><i class="q-f"></i>兴趣<i class="q-fs"></i>都算<i class="q-s"></i>严肃<i class="dbl"></i>团体赛</p><p role="status"></p></div>`;
-const fit=c=>(!S.fo||formOf(c).includes(S.fo))&&(!S.mo||moodOf(c).includes(S.mo))&&(!S.co||inCo(c.id));
-window.sift=(g,v)=>{if(g)S[g]=S[g]===v?'':v;const e=document.querySelector('.t-math');if(!e)return;e.querySelectorAll('[data-tf]').forEach(b=>b.setAttribute('aria-pressed',S[b.dataset.tf]===b.dataset.v));
- let n=0;e.querySelectorAll('.lf').forEach(b=>{const y=fit(ALL.get(b.dataset.c));n+=y;b.classList.toggle('dim',!y)});
- e.querySelector('.pkb [role=status]').textContent=S.fo||S.mo||S.co?`${[{p:'个人赛',t:'团体赛'}[S.fo],{f:'兴趣',s:'严肃'}[S.mo],S.co&&'亲子共学'].filter(Boolean).join('＋')}：${n?`树上有 ${n} 场`:'树上没有，换一个试试'}`:'可以一起选'};
-/* ── 宽屏：一整张画。树冠一圈是一层，叶子放在圈上；窄屏另排 */
-const W=1180,rnd=k=>{let v=Math.sin(k*127.1)*43758.5453;return v-Math.floor(v)};
-const at=(cx,cy,rx,ry,a)=>[cx+rx*Math.cos(a*Math.PI/180),cy-ry*Math.sin(a*Math.PI/180)];
-/* 一团树冠：椭圆外缘挂一圈大小不一的圆 */
-const puff=(cx,cy,rx,ry,f,n,k,rb=64)=>{const C=(a,r2)=>{const [x,y]=at(cx,cy,rx*.93,r2*.93,a);return[x,y]},R=q=>(Math.min(rx,ry)*.125+rnd(k+q)*rx*.05+18).toFixed(1);let s=`<path d="M${cx-rx} ${cy}A${rx} ${ry} 0 0 1 ${cx+rx} ${cy}A${rx} ${rb} 0 0 1 ${cx-rx} ${cy}Z"/>`;
- for(let i=0;i<=n;i++){const [x,y]=C(180*i/n,ry);s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${R(i)}"/>`}const b=Math.round(n*.6);for(let i=1;i<b;i++){const [x,y]=C(180+180*i/b,rb);s+=`<circle cx="${x.toFixed(1)}" cy="${(y-14).toFixed(1)}" r="${(+R(i+50)*.62).toFixed(1)}"/>`}return`<g class="pf" fill="${f}">${s}</g>`};
-/* 树冠里的小叶子，只是质感 */
-const flecks=(cx,cy,rx,ry,f,n,k)=>`<g fill="${f}" opacity=".5">${[...Array(n)].map((_,i)=>{const a=-8+196*rnd(k+i),r=.35+.62*rnd(k+i+500),[x,y]=at(cx,cy,rx*r,ry*r,a);return`<path transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${(rnd(k+i+90)*180).toFixed(0)})" d="M-9 0Q0-7 9 0Q0 7-9 0Z"/>`}).join('')}</g>`;
-/* 从粗到细的一根枝：沿三次曲线两侧收窄 */
-const limb=(a,b,c,d,w0,w1,i=2,b0='')=>{const P=t=>{const u=1-t;return[0,1].map(k=>u*u*u*a[k]+3*u*u*t*b[k]+3*u*t*t*c[k]+t*t*t*d[k])},L=[],R=[];for(let q=0;q<=14;q++){const t=q/14,[x,y]=P(t),[x2,y2]=P(Math.min(1,t+.01)),[x1,y1]=P(Math.max(0,t-.01)),h=Math.hypot(x2-x1,y2-y1)||1,w=(w0+(w1-w0)*t)/2,nx=-(y2-y1)/h*w,ny=(x2-x1)/h*w;L.push(`${(x+nx).toFixed(1)} ${(y+ny).toFixed(1)}`);R.unshift(`${(x-nx).toFixed(1)} ${(y-ny).toFixed(1)}`)}return`<path class="lb2" data-b="${b0}" style="--i:${i}" d="M${L.join('L')}L${R.join('L')}Z"/>`};
-const isle=(cx,y,H,sand)=>`<path fill="${sand}" d="M${cx-300} ${y+34}C${cx-210} ${y-14} ${cx-90} ${y-26} ${cx} ${y-24}S${cx+230} ${y-8} ${cx+310} ${y+34}Z"/>`;
-const sea=(y,H,a,b)=>`<path fill="${a}" d="M-900 ${y+16}C-500 ${y-12} -260 ${y+40} 60 ${y+18}S560 ${y+2} 820 ${y+22}S1500 ${y-6} 2100 ${y+18}V${H+4}H-900Z"/><path fill="${b}" d="M-900 ${y+48}C-420 ${y+26} -100 ${y+66} 300 ${y+46}S980 ${y+34} 1300 ${y+52}S1800 ${y+30} 2100 ${y+46}V${H+4}H-900Z"/>`;
-const boatAt=(x,y,s)=>`<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 80 80" class="bt">${dinghy('#F5F0EE','#F56202').replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`;
-const trunk=(x,y0,y1,w0,w1)=>`<path class="stem" d="M${x-w0*1.55} ${y1+8}C${x-w0*.7} ${y1-14} ${x-w0*.55} ${y1-70} ${x-w0*.42} ${(y0+y1)/2}C${x-w0*.36} ${y0+60} ${x-w1*.6} ${y0+30} ${x-w1/2} ${y0}H${x+w1/2}C${x+w1*.6} ${y0+30} ${x+w0*.3} ${y0+60} ${x+w0*.38} ${(y0+y1)/2}C${x+w0*.5} ${y1-70} ${x+w0*.8} ${y1-12} ${x+w0*1.75} ${y1+8}Q${x} ${y1-8} ${x-w0*1.55} ${y1+8}Z"/>`;
-
-/* 画好的一棵树：art 是底图，nd 是叶子，lb 是字。网页、存图和 PPT 都用它 */
-function mathScene(){const H=900,X=590,cy=452,Y=845,R=[[212,186],[336,274],[462,362]],A=[169,146,124,102,78,56,34,9],O=[6,3,1,0,2,4,5,7],T=TREES.math;
- let limbs='';const nd=[],lb=[],put=(id,l,x,y,r,b)=>{nd.push({id,l,x,y,r:+r,b})};
- const lab=(t,x,y,c='')=>{lb.push({t,x,y,c})};
- O.forEach((k,i)=>{const [n,r]=T.rows[k],a=A[i],last=r.reduce((m,v,q)=>v?q:m,0),jog=i%2?12:-8,e=at(X,cy,R[last][0],R[last][1],a),c1=at(X,cy,40,95,a>90?100:80),c2=at(X,cy,R[last][0]*.62,R[last][1]*.62,a+(a>90?-5:5));
-  limbs+=limb([X+(3.5-i)*-3.6,cy+104],c1,c2,e,20,5,2,k);
-  r.forEach((s,q)=>{if(!s)return;const ids=s.split(' ');ids.forEach((id,z)=>{const off=z-(ids.length-1)/2,g=q===0?jog:0,[x,y]=at(X,cy,R[q][0]+g,R[q][1]+g,a+off*(q===2?9.5:0));put(id,q+3,x+(ids.length>1?Math.abs(off)*-12:0),y,((90-a)*.09).toFixed(1),k);if(ids.length>1&&off)limbs+=limb(at(X,cy,R[1][0]+30,R[1][1]+30,a),at(X,cy,R[1][0]+60,R[1][1]+60,a+off*3),[x-50,y],[x-12,y],7,3,3,k)})});
-  const [lx,ly]=at(X,cy,R[last][0],R[last][1],a+(k===7?10:0));lab(n.replace(/，.*/,'')+(k===2?' 滑铁卢':k===3?' 数学会':''),lx,ly-37,'cty')});
- const low=[['kangaroo',318,742,1],['cml',470,694,1],['mathleague',712,700,1],['zijing',872,752,1],['amcau',402,590,2],['seamo',768,584,2],['sasmo',930,606,2]];
- for(const [id,x,y,l] of low){const s=x<X?-1:1;limbs+=limb([X+s*6,y+(l===1?52:34)],[X+s*50,y+(l===1?40:26)],[x-s*70,y+34],[x-s*8,y+18],l===1?20:15,5,1);put(id,l,x,y,s*2)}
- T.cols.forEach(([n,s],q)=>lab(`<b>${n}</b>${s.replace('和 ','').replace(' 差不多',' 这一层')}`,X-[190,322,455][q],cy+46,'ring'));
- lab(`<b>第二层，再进一步</b>${T.trunk[1][1]}`,122,598,'side');lab(`<b>第一层，入门</b>${T.trunk[0][1]}`,122,742,'side');
- return{H,nd,lb,art:`<circle cx="1062" cy="196" r="${92}" fill="#FFE371"/>${sea(Y,H,'#43A4E8','#1259AF')}${isle(X,Y,H,'#FFE9B0')}<g class="cn3">${puff(X,cy,528,388,'#4F9A8F',17,3,70)}${flecks(X,cy,520,410,'#3B8379',70,40)}</g><g class="cn2">${puff(X,cy,392,302,'#8DC0A4',13,31,66)}${flecks(X,cy,390,320,'#6FAA8F',44,140)}</g><g class="cn1">${puff(X,cy,260,208,'#C9DDB2',10,57,62)}${flecks(X,cy,260,220,'#A9C894',24,240)}</g><g class="wd">${limbs}${trunk(X,cy+84,Y,64,47)}</g>${boatAt(1000,Y-62,86)}`}}
-
-function csScene(){const H=960,X=560,Y=906,T=TREES.cs;let limbs='';const nd=[],lb=[],put=(id,l,x,y,r,b)=>{nd.push({id,l,x,y,r:+r,b})},lab=(t,x,y,c='')=>{lb.push({t,x,y,c})};
- const from=[X,660];
- /* 每片叶子：名字、第几层、位置、枝从哪边弯过去、枝多粗。b：0 逻辑，1 编程，2 机器人 */
- const L=[[0,[['ilo',2,150,620,[470,600],[330,650],22],['acsl',2,300,548,[520,590],[430,600],20],['jaio',2,464,604,[545,620],[500,625],13],['wpf',3,128,478,[480,560],[270,540],13],['lingo',3,270,452,[510,560],[380,500],14],['turing',3,418,462,[545,570],[470,520],12],['cipher',4,270,376,[530,540],[400,420],9]]],
- [1,[['ukcc',2,690,604,[600,620],[640,630],14],['cos',2,842,626,[640,640],[760,660],13],['gesp',2,1000,604,[660,630],[880,660],12],['calico',3,722,512,[600,590],[660,550],10],['ccc',3,836,528,[620,590],[740,570],10],['csp',3,958,512,[640,600],[850,570],10],['teamscode',3,768,428,[600,560],[680,480],9],['mbit',3,904,438,[620,570],[790,500],9],['picoctf',3,1034,428,[640,580],[900,500],8],['usaco',4,808,340,[600,540],[700,400],8],['noai',4,926,346,[620,550],[800,420],7],['battlecode',4,1040,330,[640,560],[900,410],7]]],
- [2,[['fll',2,560,300,[556,560],[556,420],16],['vex',3,474,204,[550,480],[540,300],11],['wro',3,640,204,[566,480],[580,300],11]]]];
- for(const [b,a] of L)for(const [id,l,x,y,p,q,w] of a){limbs+=limb(from,p,q,[x,y+8],w,4,l,b);put(id,l,x,y,b===2?0:x<X?-2:2,b)}
- for(const [id,x,y] of [['bebras',376,766],['cat',742,772]]){const s=x<X?-1:1;limbs+=limb([X+s*6,y+60],[X+s*60,y+44],[x-s*80,y+36],[x-s*8,y+20],20,5,1);put(id,1,x,y,s*2)}
- lab('<b>逻辑和原理</b>我们主推，不用会编程',272,292,'big');lab('<b>编程</b>要写程序，不急',930,258,'big');lab('<b>机器人</b>组队，多由学校报名',560,118,'big');
- lab('第二层',62,566,'cty');lab('第三层',66,432,'cty');lab('第四层',140,374,'cty');lab('第二层',1104,612,'cty');lab('第三层',1138,472,'cty');lab('第四层',1138,374,'cty');lab('第二层',648,300,'cty');lab('第三层',557,204,'cty');
- lab(`<b>第一层，入门</b>${T.trunk[0][1]}`,150,774,'side');
- return{H,nd,lb,art:`${sea(Y,H,'#43A4E8','#1259AF')}${isle(X,Y,H,'#F5F0EE')}<g class="cn1">${puff(560,236,186,176,'#F8B49A',11,41,84)}${flecks(560,220,176,140,'#E99A7C',18,20)}</g><g class="cn3">${puff(884,540,282,330,'#F3C64A',13,11,92)}${flecks(884,520,270,290,'#DDAE2E',30,60)}</g><g class="cn2">${puff(272,540,262,304,'#74B8A5',12,71,84)}${flecks(272,510,250,240,'#5AA08D',34,180)}</g><g class="wd">${limbs}${trunk(X,650,Y,64,48)}</g>${boatAt(150,Y-58,82)}`}}
-
-window.treeArt=k=>({W,...(k==='math'?mathScene:csScene)()});
-const scene=(k,leaf)=>{const A=treeArt(k),p=o=>`left:${(o.x/W*100).toFixed(2)}%;top:${(o.y/A.H*100).toFixed(2)}%`;return`<div class="scene" style="aspect-ratio:${W}/${A.H}"><svg viewBox="0 0 ${W} ${A.H}" aria-hidden="true">${A.art}</svg>${A.nd.map(n=>`<div class="nd" ${n.b===undefined?'':`data-b="${n.b}"`} style="${p(n)};--r:${n.r}deg;--i:${n.l}">${leaf(n.id,n.l)}</div>`).join('')}${A.lb.map(l=>`<p class="lbx ${l.c}" style="${p(l)}">${l.t}</p>`).join('')}</div>`};
-/* 指着一片叶子，整根枝亮起来 */
-const trace=e=>{const n=e.target.closest?.('.nd'),s=e.currentTarget,b=e.type==='pointerover'||e.type==='focusin'?n?.dataset.b:undefined;s.classList.toggle('hi',b!==undefined);s.querySelectorAll('[data-b]').forEach(x=>x.classList.toggle('on',x.dataset.b===b))};
-/* 窄屏：主干在左边，从上往下越来越难 */
-const tall=(T,leaf)=>`<div class="tb"><svg class="wood" aria-hidden="true"></svg>${T.trunk.map(([n,s,a],i)=>`<div class="tru k${i+1}"><h3>${n}<small>${s}</small></h3><ul>${a.map(x=>`<li>${leaf(x,i+1)}</li>`).join('')}</ul></div>`).join('')}
- <div class="crown"><div class="ch">${T.cols.map(([n,s])=>`<h3>${n}<small>${s}</small></h3>`).join('')}</div>${T.rows.map(([n,r,main])=>`<div class="br${main?' main':''}"><p class="cn">${n}</p>${r.map((x,i)=>`<div class="tw2">${x?x.split(' ').map(y=>leaf(y,T.trunk.length+i+1)).join(''):''}</div>`).join('')}</div>`).join('')}</div></div>`;
-const wide=()=>innerWidth>820;
-window.treeHTML=(k,leaf)=>{const T=TREES[k],w=wide();return`<section class="tree t-${k} ${w?'pic':'col'}" aria-labelledby="t-${k}"><div class="w"><div class="hd2"><div><h2 id="t-${k}">${T.t}</h2><p class="tsay">${w?T.say:T.say2}</p></div>${k==='math'?pickBar():''}</div>${w?scene(k,leaf):tall(T,leaf)}
- <p class="tup">再往上要晋级或受邀：${T.up.map(x=>`<button data-c="${x}">${ALL.get(x).name}</button>`).join('、')}<button class="btn sv" data-pic="${k}">把这棵树存成图片</button></p></div></section>`};
-const draw=e=>{const b=e.querySelector('.tb');if(!b)return;const s=e.querySelector('.wood'),o=b.getBoundingClientRect(),R=x=>{const r=x.getBoundingClientRect();return{l:r.left-o.left,r:r.right-o.left,y:(r.top+r.bottom)/2-o.top}};
- s.setAttribute('viewBox',`0 0 ${o.width} ${o.height}`);const p=[],rows=[...e.querySelectorAll('.br')],X=11,end=R(rows.at(-1).querySelector('.tw2 button')).y;
- rows.forEach((r,i)=>{const a=[...r.querySelectorAll('.tw2 button')].map(R),y=a[0].y,z=Math.max(...a.map(q=>q.r));p.push(limb([X,y-34],[X+4,y-8],[a[0].l-4,y],[z-30,y],13,3,2))});
- for(const q of [...e.querySelectorAll('.tru li>button')].map(R))if(q.l<70)p.push(limb([X,q.y-30],[X+2,q.y-8],[q.l,q.y+2],[q.l+20,q.y],12,4,1));
- p.push(`<path class="stem" d="M-2 -6C4 ${end*.3} 5 ${end*.7} 9 ${end}H14C17 ${end*.7} 20 ${end*.3} 24 -6Z"/>`);s.innerHTML=`<g class="wd">${p.join('')}</g>`};
-let ro,mode;window.growTrees=(again)=>{ro?.disconnect();mode=wide();const a=[...document.querySelectorAll('.tree')];ro=new ResizeObserver(()=>{if(!a[0]?.isConnected)return;if(wide()!==mode)return again?.();a.forEach(draw)});a.forEach(e=>{draw(e);ro.observe(e);const s=e.querySelector('.scene');if(s)for(const t of ['pointerover','pointerleave','focusin','focusout'])s.addEventListener(t,trace)});document.fonts?.ready.then(()=>a.forEach(e=>e.isConnected&&draw(e)));
- const io=new IntersectionObserver(x=>x.forEach(v=>{if(v.isIntersecting){v.target.classList.add('grow');io.unobserve(v.target)}}),{rootMargin:'0px 0px -6% 0px'});a.forEach(e=>io.observe(e));/* 保底：没触发也一定要长出叶子 */setTimeout(()=>a.forEach(e=>e.classList.add('grow')),3500)};
+/* 只在备选里出现的 */
+const bakOf=S=>{for(const g of GONGXUE)for(const [k] of g[7]||[])if(S.some(s=>s.id===k)&&!gone(g[2]))return[g,k]};
+/* 一场比赛在哪些路线上，前后是哪一场 */
+window.routesOf=id=>PATHS.flatMap(p=>{const a=stopsOf(p).filter(s=>s.id),i=a.findIndex(s=>s.id===id);if(i<0||p.tree==='cs'&&!p.stops.some(s=>s[0]===id))return[];const main=(k,d)=>{for(k+=d;a[k];k+=d)if(!a[k].side)return a[k].id};return[{k:p.k,n:p.n,prev:main(i,-1),next:main(i,1)}]});
+/* 12 个方向的小图标，24 格线稿 */
+const IC={ceo:'M12 3c4 3 5 7 4 12H8C7 10 8 6 12 3ZM8 12l-3 4v3l3-2M16 12l3 4v3l-3-2M10.500 18v3M13.500 18v3M12 8.500v.1',art:'M12 3a9 9 0 1 0 0 18c2 0 2-2 1-3-1-2 0-3 2-3h3c2 0 3-1 3-3 0-5-4-9-9-9ZM7.500 11v.1M11 7.500v.1M16 9v.1',ds:'M4 20V4M4 20h16M8 16v-4M12 16V7M16 16v-7',pm:'M5 4h14v16H5ZM9 9h6M9 13h6M9 17h3',sec:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6ZM9 12l2 2 4-4',algo:'M12 4v4M12 8l-6 5M12 8l6 5M6 13v4M18 13v4M4 17h4v3H4ZM16 17h4v3h-4ZM10 3h4v3h-4Z',quant:'M4 18l5-6 4 3 7-9M15 6h5v5',game:'M7 8h10c3 0 5 9 3 10-2 1-3-3-5-3H9c-2 0-3 4-5 3C2 17 4 8 7 8ZM8 10v3M6.500 11.500h3M16 11.500v.1',ux:'M5 3l6 16 2-7 7-2ZM14 14l5 5',bio:'M8 3c0 6 8 6 8 12v6M16 3c0 6-8 6-8 12v6M9 6h6M9 18h6M10.500 12h3',hw:'M7 7h10v10H7ZM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4',chain:'M10 14l4-4M9 9l2-2c3-3 8 2 5 5l-2 2M15 15l-2 2c-3 3-8-2-5-5l2-2'};
+window.markOf=p=>p.tree==='math'?`<img src="img/flags/${{uk:'gb'}[p.k]||p.k}.svg" alt="" width="64" height="64">`:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[p.k]}" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+/* 现在看的是哪个国家、哪个职业 */
+const SEL={math:'us',cs:'algo'};let CO=0;window.TREE='math';
+/* 一场比赛长在哪棵树上 */
+window.treeOf=c=>inTier(c.id)||c.line==='cs'?'cs':'math';
+/* 从这个孩子现在的年级往后走：先报的那场，加上路线上还没到的站；每站写真实年份。过去的站只提一句 */
+window.journey=p=>{const S=stopsOf(p),g=GRADE(),T=NOWD(),y0=T[1]>=9?T[0]:T[0]-1,own=g?ANSOF(p.tree):null;
+ const yr=s=>s.m?(s.m>=9?y0:y0+1)+s.g-SCHOOLG():0,R=S.map(s=>({...s,y:g?yr(s):0})),later=s=>!g||(s.m?s.y*12+s.m>T[0]*12+T[1]:s.g>=g);
+ /* 已经错过的：同年级的，或者离现在最近的一站，只要下一次还报得上，又排在后面一站之前，就顺延到下一次 */
+ const miss=R.filter(s=>g&&s.c&&s.m&&!later(s)&&s.id!==own?.c.id),last=miss.filter(s=>!s.side&&!GATE[s.id]).pop(),ahead=Math.min(...R.filter(s=>later(s)&&!s.side&&!GATE[s.id]).map(s=>s.g),99);
+ for(const s of miss)if(s.g===g||s===last){const y=s.m>T[1]?T[0]:T[0]+1,k=SCHOOLG()+(s.m>=9?y:y-1)-y0;if(k<=s.c.g[1]&&(s.g===g||k<=ahead)){s.y=y;s.g=k}}
+ /* 第一次参加的：要先过线的比赛，不能排在过线那场之前。往后推一年，推不动就不列 */
+ if(g&&NEWBIE()){const at=s=>s.y*12+s.m,f=Math.min(...R.filter(s=>later(s)&&!s.side&&!GATE[s.id]&&s.m).map(at),9e9);for(const s of R)if(GATE[s.id]&&s.m&&later(s)&&at(s)<f){if(f<9e9&&s.g+1<=12){s.y++;s.g++}else s.no=1}}
+ const next=R.filter(s=>!s.no&&later(s)&&s.id!==own?.c.id).sort((a,b)=>a.y*12+a.m-b.y*12-b.m||0),past=R.filter(s=>!later(s)&&s.id!==own?.c.id);
+ const now=own&&{id:own.c.id,c:own.c,zh:zhOf(own.c),nm:own.c.name,lv:lvOf(own.c),gx:!!inCo(own.c.id),now:1,ans:own};
+ const main=next.filter(s=>!s.side),opt=next.filter(s=>s.side);if(main[0])main[0].tag='接着';if(main.length>1)main[main.length-1].tag='目标';
+ return{L:[...(now?[now]:[]),...main],past,opt}};
+/* ── 一条路从上往下走：一个年级一站。难度五级放在旁边当说明 */
+const GATED=s=>s.c&&GATE[s.id];
+/* 家长想的是以后去哪读书，不是哪国的比赛 */
+const FOR={us:'打算申请美国大学',uk:'打算申请英国大学',ca:'打算申请加拿大大学',au:'打算去澳大利亚读书',sg:'打算去新加坡读书',cn:'打算在国内升学',hk:'孩子有香港学籍'};
+/* 这一站是为了什么 */
+const PURP={kangaroo:'第一场，看图做推理，先看喜不喜欢。',cml:'贴近课内，看看学得牢不牢。',mathleague:'和三个同学组队考。',amc8:'第一次要认真准备的比赛，得补计数和数论。',bmmt:'组队做难一点的题。',amc10:'美国路线最关键的一场，过线才能考 AIME。',aime:'接在 AMC 后面的第二轮。',amc12:'高中的主场，成绩可以写进申请。',usamo:'美国路线的最后一场，要写完整证明。',jmc:'英国的第一级，时间宽松。',jmo:'开始学写解题过程。',imc:'英国的第二级，后 10 题答错要扣分。',ukmtoly:'六道大题，练写证明。',smc:'英国的第三级，高中的主场。',bmo:'全是证明题。',zijing:'填空题，一个年级一套。',amcau:'前面宽松，后几题要多想一步。',bebras:'一题一个小故事，不写代码。',cat:'不写代码，练按步骤想问题。',acsl:'学二进制和逻辑，弄懂计算机怎么想。',ukcc:'拖模块闯关，开始碰编程。',usaco:'自己写程序解题，从铜级往上考。'};
+window.wayHTML=()=>{const k=TREE,M=k==='math';return`<section class="way" id="way" data-tree="${k}"><div class="w"><div class="hd7"><h2>${M?'再往后，看孩子以后去哪读书':'再往后，看孩子以后想做什么'}</h2><p class="v6">${M?'还没想好也没关系，先按美国路线看，以后随时能换。':'还没想好也没关系，前三级大家都一样，第四级才开始分职业。'}</p>
+ <div class="wh"><span class="sg5" role="group" aria-label="走哪条线">${Object.entries({math:'走数学',cs:'走计算机'}).map(([x,n])=>`<button data-totree="${x}" aria-pressed="${x===k}">${n}</button>`).join('')}</span><label class="gk"><input type="checkbox" data-gxk ${CO?'checked':''}><span>标出有亲子共学的</span></label></div>
+ <div class="pk5 ${k}" role="group" aria-label="${M?'以后去哪读书':'以后想做什么'}">${PATHS.filter(p=>p.tree===k).map(p=>`<button data-pick="${p.k}" data-p="${p.k}">${markOf(p)}<b>${p.n}</b></button>`).join('')}</div></div>
+ <div class="wy" aria-live="polite"></div></div></section>`};
+function stair(p){const g=GRADE(),J=journey(p),M=p.tree==='math',D=M?LEVELS:LEVELS_CS,T=NOWD(),y0=T[1]>=9?T[0]:T[0]-1,same=!!J.L[0]?.now&&ANS()?.c.id===J.L[0].id,
+ A=[...J.L.filter(s=>!(s.now&&same)).map(s=>s.now?{...s,g}:s),...(J.opt||[]).map(s=>({...s,opt:1}))],gx=[...new Set(stopsOf(p).concat(J.L).filter(s=>s.gx).map(s=>s.id))],ev=[...new Set(gx.map(inCo))].sort((a,b)=>a[2].localeCompare(b[2])),nx=ev.find(x=>!gone(x[2])),bk=bakOf(stopsOf(p)),old=J.past.filter(s=>M||s.lv>3),
+ ord=s=>s.now?-1:((s.m||9)+3)%12,G=[...new Set(A.map(s=>s.g))].sort((a,b)=>a-b),
+ when=s=>{if(s.now){const x=s.ans.s;return x?(x[1]&&!gone(x[1])?`${short(x[1])} 截止报名`:`${short(x[2]||x[1])} 比赛`):''}return s.y?`约 ${s.y} 年${s.m?` ${s.m} 月`:''}`:s.m?`${s.m} 月`:''};
+ const it=s=>`<li data-gx="${+!!s.gx}" class="${s.opt?'op7':''}"><${s.id?`button data-c="${s.id}"`:`a href="${s.act.src}" target="_blank" rel="noopener"`}><i class="num" style="--lf:${D[s.lv][3]};--ik:${D[s.lv][4]}" >难度 ${s.lv}</i><span><b>${s.id?nick(s.id):s.zh}${s.opt?'<em>可选</em>':''}${s.gx?'<em class="g">有亲子共学</em>':''}</b><span>${s.id?PURP[s.id]||isOf(s.c)+'。':''}${GATED(s)?`<u>${GATE[s.id]}。</u>`:''}</span></span><small>${when(s)}</small></${s.id?'button':'a'}></li>`;
+ return`<div class="sy"><p><b>${M?p.n+'路线':p.n}</b>${M?`适合${FOR[p.k]}的。`:''}${p.say}</p></div><div class="two7"><ol class="rt7">${G.map(x=>`<li><div class="yr7"><b>${x} 年级</b>${g?`<small>${x===g?'现在':`${y0+x-g} 年 9 月起`}</small>`:''}</div><ul>${A.filter(s=>s.g===x).sort((a,b)=>(a.opt||0)-(b.opt||0)||ord(a)-ord(b)).map(it).join('')}</ul></li>`).join('')}<li class="end7"><div class="yr7"><b>${p.k==='cn'?'升学':'申请大学'}</b></div><p>${p.k==='cn'?'国内升学主要看考试。教育部名单里的比赛，成绩也不能当中小学招生的依据。':'比赛成绩可以写进申请，但只是其中一部分。学校成绩、文书和项目同样要紧。'}${p.k==='us'||p.k==='uk'?'<a class="tl" href="#plan">看英美双申怎么排</a>':''}</p></li></ol>
+ <aside class="lv7"><h3>难度是怎么分的</h3><p>${M?'按题目难度分五级，和年级没有关系。':'按学习顺序分五级，和年级没有关系。'}点一级，看一道那一级的题。</p><ol>${[1,2,3,4,5].map(l=>`<li style="--l:${l};--lf:${D[l][3]};--ik:${D[l][4]}"><button class="bx" data-step="${l}" aria-expanded="false"><i class="num">${l}</i><span><b>${D[l][0]}</b><small>${D[l][1]}</small></span></button></li>`).join('')}</ol></aside></div>
+ <p class="sn">${old.length?`更早的${old.map(s=>s.id?`<button data-c="${s.id}">${nick(s.id)}</button>`:s.zh).join('、')}可以不补。`:''}${p.gap||''}${g?'年份按孩子每年升一级推算，到时以通知为准。':'在最上面选了年级，路线会从孩子现在的年级开始。'}</p>
+ <div class="wf"><p></p><button class="tl" data-pic="route" data-rk="${p.k}">存成图片</button></div>`}
+/* 一句话说完整条路线 */
+window.lineOf=()=>{const a=ANS(),g=GRADE();if(!a||!g)return'';const p=find(SEL[TREE]),J=journey(p),f=J.L[0]?.now?J.L[0].id:a.c.id,N=J.L.filter(s=>!s.now&&s.id&&!GATED(s)),seen=new Set([f]),pk=[];for(const s of N)if(!seen.has(s.id)&&pk.length<3){seen.add(s.id);pk.push(s)}
+ return`<span><b>现在</b>考${nick(f)}</span>${pk.map(s=>` <span><i aria-hidden="true">→</i><b>${s.g} 年级</b>考${nick(s.id)}</span>`).join('')}`};
+const paint=()=>{const e=document.querySelector('.way');if(!e)return;const s=SEL[TREE];e.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===s));e.classList.toggle('co',!!CO);const y=e.querySelector('.wy');y.innerHTML=stair(find(s));const q=document.querySelector('.ln7');if(q)q.innerHTML=lineOf();y.classList.remove('in');void y.offsetWidth;y.classList.add('in')};
+window.paintWay=paint;window.T9={SEL,find};
+window.pickPath=k=>{const p=find(k);if(p.tree!==TREE)return false;SEL[p.tree]=k;paint();return true};
+/* 前三级是共用的，没有单独的路线 */
+window.openPath=k=>{const p=find(k);if(!p.tier)SEL[p.tree]=k;TREE=p.tree;return p};
+window.siftCo=v=>{CO=v;document.querySelector('.way')?.classList.toggle('co',!!v)};
 })();
