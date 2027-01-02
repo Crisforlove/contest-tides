@@ -1,7 +1,7 @@
-@font-face{font-family:PuHui;font-weight:400;src:url(fonts/puhui-400.woff2?t=bbfc8de3) format("woff2");font-display:swap}
-@font-face{font-family:PuHui;font-weight:700;src:url(fonts/puhui-700.woff2?t=bbfc8de3) format("woff2");font-display:swap}
-@font-face{font-family:PuHui;font-weight:900;src:url(fonts/puhui-900.woff2?t=bbfc8de3) format("woff2");font-display:swap}
-@font-face{font-family:Num;font-weight:900;src:url(fonts/num-900.woff2?t=bbfc8de3) format("woff2");font-display:swap}
+@font-face{font-family:PuHui;font-weight:400;src:url(fonts/puhui-400.woff2?t=86150d5b) format("woff2");font-display:swap}
+@font-face{font-family:PuHui;font-weight:700;src:url(fonts/puhui-700.woff2?t=86150d5b) format("woff2");font-display:swap}
+@font-face{font-family:PuHui;font-weight:900;src:url(fonts/puhui-900.woff2?t=86150d5b) format("woff2");font-display:swap}
+@font-face{font-family:Num;font-weight:900;src:url(fonts/num-900.woff2?t=86150d5b) format("woff2");font-display:swap}
 :root{--blue:#1259AF;--navy:#012033;--sun:#FFE371;--orange:#F56202;--peach:#FFA55F;--teal:#0D556E;--sailc:#F5F0EE}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{-webkit-text-size-adjust:100%}
 body{margin:0;color:var(--navy);background:#fff;font:400 16px/1.6 PuHui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-x:hidden}

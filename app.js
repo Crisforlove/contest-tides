@@ -90,7 +90,7 @@ const dueT=c=>inv(c)?'提交截止':/^由学校向/.test(regOf(c))?'学校报名
 const ask2=c=>/合作学校/.test(DEEP[c.id]?.at||'')?'。孩子的学校不是合作校，先问报名方在哪考':'';
 /* 写“官网”的按钮只开主办方自己的网站；国内由阿思丹代收报名的，另给一个按钮，名字照实写 */
 const lnk=(u,t,k)=>`<a class="btn${k?' line':''}" href="${u}" target="_blank" rel="noopener">${t}</a>`;
-const goReg=(c,k,x)=>(c.enr&&!x?lnk(c.enr,'去阿思丹报名',k):'')+(c.off?lnk(c.off,'去官网',k||c.enr&&!x):'');
+const goReg=(c,k,x)=>(c.enr&&!x?lnk(c.enr,'去阿思丹报名',k):'')+(c.reg2?lnk(c.reg2,'去国内报名网站',k):'')+(c.off?lnk(c.off,c.reg2?'去国际官网':'去官网',k||c.reg2||c.enr&&!x):'');
 const sure=s=>({ok:'日期已公布',plan:'日期暂定',est:'按往年推算'}[s[3]]);
 /* 船身上的标志、桅顶的年级旗 */
 const crop=(x,y,w,h,a,t)=>`<g transform="${t}"><svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${a}" overflow="hidden"><image href="img/logo-k.png" width="520" height="155"/></svg></g>`;

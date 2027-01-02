@@ -125,7 +125,7 @@ N('wtmc',{fmt:'两天，4 人一队，几个环节轮着来：团队题、数字
 })();
 /* 官网：只收主办方自己的网站，逐个打开核对过（2027-01-02）。公众号文章、新闻、第三方汇总都不算。
    c.off 官网，c.enr 阿思丹的国内报名页；两样都没有就照实写没找到 */
-(()=>{const O={castic:'https://www.cyscc.org/castic/',diamond:'https://diamondchallenge.org/',advx:'https://www.adventure-x.cn/',pennapps:'https://pennapps.com/',waicy:'https://www.waicy.org/',cyberpat:'https://www.uscyberpatriot.org/',ncl:'https://nationalcyberleague.org/',ibcol:'https://www.ibcol.org/',scodex:'https://codecrunchglobal.vercel.app/',sgadesign:'https://www.stheadline.com/zh-hans/theme/shmdesign_hk/深港澳青少年创意设计大赛',
+(()=>{const O={castic:'https://www.cyscc.org/castic/',diamond:'https://diamondchallenge.org/',advx:'https://www.adventure-x.cn/',pennapps:'https://pennapps.com/',waicy:'https://www.waicy.org/',cyberpat:'https://www.uscyberpatriot.org/',ncl:'https://nationalcyberleague.org/',ibcol:'https://www.ibcol.org/',scodex:'https://codecrunchglobal.vercel.app/',sgadesign:'https://shm.design/',
 aichuang:'https://www.china61.org.cn/',xiwang:'http://www.hopecup.org/',songqingling:'https://sclaci.sclc2017.org/',trading:'https://www.stevens.edu/school-business-high-school-programs-trading-day',
 amc8:'https://maa.org/student-programs/amc/',amc10:'https://maa.org/student-programs/amc/',amc12:'https://maa.org/student-programs/amc/',kangaroo:'https://www.aksf.org/',seamo:'https://seamo-official.org/',amcau:'https://amt.edu.au/amc',aimoau:'https://amt.edu.au/aimo',cat:'https://amt.edu.au/cat',
 jmc:'https://ukmt.org.uk/junior-challenges',jmo:'https://ukmt.org.uk/junior-challenges',imc:'https://ukmt.org.uk/intermediate-challenges',ukmtoly:'https://ukmt.org.uk/intermediate-challenges',smc:'https://ukmt.org.uk/senior-challenges',mcgmog:'https://ukmt.org.uk/competitions',bmo:'https://bmos.ukmt.org.uk/',
@@ -161,3 +161,20 @@ U('mathleague',{reg:'同校组队，3–8 年级 4 人，9–12 年级 6 人。�
 U('xinxi',{fmt:'先地区复赛，再全国总决赛。',reg:'在官网报名，免费，主办方不委托任何机构代报',upd:'2027-01-02'});
 U('ssc',{q:'交一个三分钟能体验完的应用，要能离线运行，内容用英文，压缩包不超过 500 MB'});
 U('swiftcn',{prep:'自己一个人做的作品，可以按两边的要求各改一版。团队作品不能拿去交苹果的学生挑战赛。'})})();
+
+/* 第二位 AI 的核查，核实过的 */
+(()=>{const U=(id,o)=>{DEEP[id]={...(DEEP[id]||{}),...o}};
+U('castic',{fmt:'先省赛，再全国赛。全国赛现场给任务，考知识应用、动手和团队协作。省赛怎么比，看本省科协的通知。',q:'现场科技挑战任务，个人和团队都有',award:'全国赛不再分一、二、三等奖，前 10% 拿中国科协主席奖',prep:'全国赛是现场给任务，平时多练动手和临场分工。想参加，先问学校和本省科协今年怎么选拔。'});
+U('ccl',{why:'考的是大学先修的微积分，要先学完 AP 微积分的内容。',prep:'跟着 AP 微积分的进度学，考前一个月每周限时做一套旧卷。'});
+U('aimoau',{why:'4 小时做 10 道题，最后两题要写完整过程，初中竞赛的内容得学完整。',q:'8 道填整数答案，2 道写完整过程，满分 35',prep:'4 小时很长，先练一坐两小时不分心。后两题要写理由，平时就练把过程写全。'});
+U('whartonds',{fmt:'三个阶段：先交分析和预测，半决赛用幻灯片讲做法，前 5 名的队线上直播展示。'});
+U('calico',{fmt:'一轮，线上，初中和高中分开排名。主办方春季和秋季各办一场，这里写的是国内能报的秋季场。'});
+U('ccc',{fmt:'一轮，分初级和高级。高级组成绩好的受邀参加加拿大计算机奥赛，主要邀请在加拿大读书的学生。'});
+U('ncl',{fmt:'春季和秋季各一季，每季都有练习、个人赛和团队赛。'});
+U('csp',{hist:'2019 年开办，那年 NOIP 停办；2020 年 NOIP 恢复后，要先有 CSP-S 成绩才能报 NOIP。'});
+U('noip',{award:'分一、二、三等奖。各省按成绩选省队，门槛各省不同'});
+U('cos',{prep:'先把报名送的 75 道练习题做一遍，弄懂顺序、循环和条件就够。'});
+U('cipher',{prep:'先学凯撒密码、替换密码和数字母出现的次数，再做官网往年的关卡。'});
+U('aidasai',{prep:'先看当年的通知选好赛道，再按那条赛道准备。第一届刚办过，旧题很少。'});
+U('lingo',{reg:'在 iolc.org.cn 网上报名，个人或 2–4 人组队都行，可以跨校。上一季 9 月 10 日开放、12 月 1 日截止，区域站 300 元一人。'});
+const c=CONTESTS.find(c=>c.id==='lingo');c.off='https://ioling.org/';c.reg2='https://iolc.org.cn/'})();

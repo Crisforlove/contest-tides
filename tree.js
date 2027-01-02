@@ -15,7 +15,7 @@ window.PATHS=[
 {k:'ceo',n:'创业 CEO',say:'把身边的问题做成别人愿意用的东西。',stops:[['hackem',9],['diamond',10],['advx',10],['pennapps',11]]},
 {k:'art',n:'AI 艺术家',say:'用 AI 画画、做视频、讲故事。',stops:[['aiart',6],['waicy',7],['aigchk',9]]},
 {k:'ds',n:'数据科学家',say:'从数据里找规律，数学要扎实。',stops:[['whartonds',10],['noai',10],['kaggle',11],['usaaio',11,1],['ioai',11]]},
-{k:'pm',n:'产品经理',say:'想清楚别人要什么，再做出来。',stops:[['technovation',7],['castic',9],['ssc',10]]},
+{k:'pm',n:'产品经理',say:'想清楚别人要什么，再做出来。',stops:[['technovation',7],['ssc',10],['castic',11]]},
 {k:'sec',n:'网络攻防专家',say:'找漏洞、补漏洞，先会守再会攻。',stops:[['picoctf',8],['cyberpat',9],['ncl',11]]},
 {k:'algo',n:'算法研究员',say:'写程序解难题，和数学最近的一个方向。',stops:[['usaco',8],['noip',10],['noi',10],['ioi',11]]},
 {k:'quant',n:'量化精算师',say:'用数学和程序看金融，数学成绩最要紧。',stops:[['whartoninvest',10],['trading',11]]},
