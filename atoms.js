@@ -56,7 +56,7 @@ sasmo:{en:'Singapore and Asian Schools Math Olympiad',why:'一个年级一套卷
 smkc:{zh:'新加坡袋鼠数学',en:'Singapore Math Kangaroo Contest'},
 simoc:{en:'Singapore International Math Olympiad Challenge'},
 smo:{en:'Singapore Mathematical Olympiad',why:'题目是中学奥赛水平，第二轮要写证明。',fmt:'初级、高级、公开三组，第一轮之后选人进第二轮。',award:'每组按两轮总分奖励前 30 名。',topic:'中学奥赛数学',brief:'新加坡数学会主办，面向在新加坡就读的中学生。'},
-huaxia:{en:'Hua Xia Cup'},gangao:{en:'Asia International Mathematical Olympiad Open, HK & Macau round',fmt:'初赛拿铜奖以上进晋级赛。2026 年初赛在 2.28–3.1，晋级赛在 4.19。',reg:'学校集体报或个人报',brief:'香港奥数路线上的常见比赛。',why:'多轮次的小学奥数赛，初赛题目不算深。',upd:T},
+huaxia:{en:'Hua Xia Cup',fmt:'香港初赛、华南晋级赛、全国总决赛三轮。前一轮拿三等奖以上，才能报下一轮。',reg:'在主办方网站报名，要先通过网上评估。2027 年香港初赛免报名费，9 月 30 日截止。',award:'初赛个人奖按年级分：一等奖最多前 10%，二等奖再取 20%，三等奖再取 30%。',upd:T},gangao:{en:'Asia International Mathematical Olympiad Open, HK & Macau round',fmt:'初赛拿铜奖以上进晋级赛。2026 年初赛在 2.28–3.1，晋级赛在 4.19。',reg:'学校集体报或个人报',brief:'香港奥数路线上的常见比赛。',why:'多轮次的小学奥数赛，初赛题目不算深。',upd:T},
 imohkc:{zh:'IMO 香港选拔赛',en:'IMO Preliminary Selection Contest, Hong Kong'},
 huashu:{en:'Hua Shu Star'},xiwang:{en:'Hope Cup'},
 chsml:{zh:'全国高中数学联赛',en:'China High School Mathematics League',why:'一试是高中难题，二试全是奥赛证明题。',fmt:'各省预赛、9 月联赛，各省选人进 11 月的全国决赛。',q:'一试 8 道填空加 3 道解答；二试是证明题',topic:'高中竞赛数学',brief:'国内高中数学竞赛的主线。',upd:T},
