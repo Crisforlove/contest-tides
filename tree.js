@@ -5,7 +5,7 @@ window.FIRST={math:['kangaroo','cml','mathleague','zijing'],cs:['bebras','cat','
 /* 入门：没考过也能直接报的，每月推荐的入门路线从这里挑 */
 window.BEG=new Set([...FIRST.math,...FIRST.cs,'amcau','seamo','sasmo']);
 window.PATHS=[
-{k:'us',tree:'math',n:'美国',say:'AMC8、AMC10、AMC12 可以直接报。AMC10 或 AMC12 过线才能考 AIME，AIME 考得好才有 USAMO。',stops:[['kangaroo',2],['cml',4],['mathleague',5,1],['amc8',6],['bmmt',8,1],['amc10',9],['aime',9],['amc12',11],['usamo',11]]},
+{k:'us',tree:'math',n:'美国',say:'AMC8、AMC10、AMC12 可以直接报。AMC10 或 AMC12 过线才能考 AIME，AIME 考得好才有 USAMO。第一站的袋鼠数学是国际比赛，用来起步。',stops:[['kangaroo',2],['cml',4],['mathleague',5,1],['amc8',6],['bmmt',8,1],['amc10',9],['aime',9],['amc12',11],['usamo',11]]},
 {k:'uk',tree:'math',n:'英国',say:'初、中、高三级，每级考完都有一场写过程的进阶轮。',stops:[['kangaroo',3],['jmc',6],['jmo',7],['imc',9],['ukmtoly',9],['smc',11],['bmo',11]],gap:'英国主办方没有难度 1 的比赛，用袋鼠开头。'},
 {k:'ca',tree:'math',n:'加拿大',say:'滑铁卢大学和加拿大数学会各办一套，可以合在一起走。滑铁卢的要由学校报名。',stops:[['kangaroo',3],['gauss',7],['cjmc',8],['clmc',9],['pcf',9],['fgh',10,1],['comc',11],['cmoca',11],['euclid',11]],gap:'加拿大主办方没有难度 1、2 的比赛，用袋鼠开头。'},
 {k:'au',tree:'math',n:'澳大利亚',say:'前面很宽松，后面直接跳到要写推理的 AIMO。',stops:[['kangaroo',2],['amcau',4],['aimoau',9],['amo',11]],gap:'这条线没有难度 3 的比赛，可以用美国的 AMC8 补上。'},
@@ -17,7 +17,7 @@ window.PATHS=[
 {k:'ds',n:'数据科学家',say:'从数据里找规律，数学要扎实。',stops:[['whartonds',10],['noai',10],['kaggle',11],['usaaio',11,1],['ioai',11]]},
 {k:'pm',n:'产品经理',say:'想清楚别人要什么，再做出来。',stops:[['technovation',7],['ssc',10],['castic',11]]},
 {k:'sec',n:'网络攻防专家',say:'找漏洞、补漏洞，先会守再会攻。',stops:[['picoctf',8],['cyberpat',9],['ncl',11]]},
-{k:'algo',n:'算法研究员',say:'写程序解难题，和数学最近的一个方向。',stops:[['usaco',8],['noip',10],['noi',10],['ioi',11]]},
+{k:'algo',n:'算法研究员',say:'写程序解难题，和数学最近的一个方向。NOIP 那条线走国内学籍，要先考 CSP-S。',stops:[['usaco',8],['csp',9,1],['noip',10],['noi',10],['ioi',11]]},
 {k:'quant',n:'量化精算师',say:'用数学和程序看金融，数学成绩最要紧。',stops:[['whartoninvest',10],['trading',11]]},
 {k:'game',n:'游戏创作者',say:'写程序，也要会讲故事、懂好玩。',stops:[['gamegala',7],['roblox',8],['battlecode',10],[{t:'卡内基梅隆游戏学院',n:'夏校，六周做一个游戏，要满 16 岁',src:'https://www.cmu.edu/pre-college/academic-programs/game-academy.html',m:6,lv:5},11]]},
 {k:'ux',n:'交互设计师',say:'让东西好看，更要好用。',stops:[['sgadesign',7],['apai',8],['swiftcn',9]]},
@@ -64,8 +64,12 @@ window.journey=p=>{const S=stopsOf(p),g=GRADE(),T=NOWD(),y0=T[1]>=9?T[0]:T[0]-1,
  return{L:[...(now?[now]:[]),...main],past,opt}};
 /* ── 一条路从上往下走：一个年级一站。难度五级放在旁边当说明 */
 const GATED=s=>s.c&&GATE[s.id];
-/* 家长想的是以后去哪读书，不是哪国的比赛 */
-const FOR={us:'打算申请美国大学',uk:'打算申请英国大学',ca:'打算申请加拿大大学',au:'打算去澳大利亚读书',sg:'打算去新加坡读书',cn:'打算在国内升学',hk:'孩子有香港学籍'};
+/* 国家分的是主办方，不是留学去向：每条路线都列出这个年级能混着考的别国比赛 */
+const MIXP=['amcau','jmc','imc','smc','amc8','amc10','amc12','seamo','kangaroo'];
+const MIN27={imc:8,smc:10,amc8:5,amc10:8,amc12:10,jmc:5};
+const mixOf=(p,has)=>{const g=GRADE()||6,lo=CHAL()?3:1,hi=CHAL()?5:g<6?2:3;return MIXP.map(k=>ALL.get(k)).filter(c=>g>=(MIN27[c.id]||1)&&(!GRADE()||mySess(c).length)&&!p.stops.some(x=>x[0]===c.id)&&!has.includes(c.id)&&!(c.id==='imc'&&has.includes('amc8')&&g===8)&&g>=c.g[0]&&g<=c.g[1]&&lvOf(c)>=lo&&lvOf(c)<=hi).slice(0,3)};
+/* 没说想挑战的，难度 4、5 都算可选 */
+const extra=s=>!s.now&&s.lv>=4&&!CHAL();
 /* 这一站是为了什么 */
 const PURP={kangaroo:'第一场，看图做推理，先看喜不喜欢。',cml:'贴近课内，看看学得牢不牢。',mathleague:'和三个同学组队考。',amc8:'第一次要认真准备的比赛，得补计数和数论。',bmmt:'组队做难一点的题。',amc10:'美国路线最关键的一场，过线才能考 AIME。',aime:'接在 AMC 后面的第二轮。',amc12:'高中的主场，成绩可以写进申请。',usamo:'美国路线的最后一场，要写完整证明。',jmc:'英国的第一级，时间宽松。',jmo:'开始学写解题过程。',imc:'英国的第二级，后 10 题答错要扣分。',ukmtoly:'六道大题，练写证明。',smc:'英国的第三级，高中的主场。',bmo:'全是证明题。',zijing:'填空题，一个年级一套。',amcau:'前面宽松，后几题要多想一步。',bebras:'一题一个小故事，不写代码。',cat:'不写代码，练按步骤想问题。',acsl:'学二进制和逻辑，弄懂计算机怎么想。',ukcc:'拖模块闯关，开始碰编程。',usaco:'自己写程序解题，从铜级往上考。'};
 /* 两科各有样子：数学是方格纸加尺子，计算机是程序窗口。全站只在分科的地方用 */
@@ -75,8 +79,8 @@ all:'<svg class="si" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 30V6L28 
 window.SUBJ=(k,a,on,sub)=>`<span class="sj ${sub?'big':''}" role="group" aria-label="想看什么">${a.map(([v,n,t])=>`<button class="sj-${v}" data-${k}="${v}" aria-pressed="${on===v}">${SICO[v]}<span><b>${n}</b>${t?`<small>${t}</small>`:''}</span></button>`).join('')}</span>`;
 window.wayHTML=()=>{const k=TREE,M=k==='math',g=GRADE();return`<section class="way" id="way" data-tree="${k}"><div class="w"><div class="hd10"><h2>${g?'往后几年怎么走':'从小学到高中怎么走'}</h2><div class="wh"><label class="gk"><input type="checkbox" data-gxk ${CO?'checked':''}><span>标出有亲子共学的</span></label></div></div>
  ${SUBJ('totree',[['math','数学','从看图推理，到写完整证明'],['cs','计算机','从不写代码，到自己写程序']],k,1)}
- <p class="pq10">${M?'孩子以后去哪读书？没想好就先看美国。':'孩子以后想做什么？没想好也没关系，前几站都一样。'}</p>
- <div class="pk5 ${k}" role="group" aria-label="${M?'以后去哪读书':'以后想做什么'}">${PATHS.filter(p=>p.tree===k).map(p=>`<button data-pick="${p.k}" data-p="${p.k}">${faceOf(p)}<b>${M?markOf(p):''}${p.n}</b></button>`).join('')}</div>
+ <p class="pq10">${M?'<b>想先看哪里主办的比赛？</b>按主办国家分，和以后去哪读书没有关系，多数可以混着考。没想好就看美国的。':'孩子以后想做什么？没想好也没关系，前几站都一样。'}</p>
+ <div class="pk5 ${k}" role="group" aria-label="${M?'哪里主办的比赛':'以后想做什么'}">${PATHS.filter(p=>p.tree===k).map(p=>`<button data-pick="${p.k}" data-p="${p.k}">${faceOf(p)}<b>${M?markOf(p):''}${p.n}</b></button>`).join('')}</div>
  <div class="wy" aria-live="polite"></div></div></section>`};
 /* 一个年级一站，一站只有一场主赛：同年级有两场的留难的那场，另一场写成“也可以考”；要晋级的跟在前一站后面 */
 /* 考得好才有的下一场，跟在哪一场后面 */
@@ -90,14 +94,15 @@ window.stations=p=>{const g=GRADE(),J=journey(p),O=[],ord=s=>s.now?-1:((s.m||9)+
  for(const s of U){const z=O.filter(o=>[o,...o.also].some(x=>AFTER[s.id].includes(x.id))&&o.g<=s.g).pop()||O.find(o=>[o,...o.also].some(x=>AFTER[s.id].includes(x.id)));z.up.push(AFTER[s.id].includes(z.id)?s:{...s,by:z.also.find(x=>AFTER[s.id].includes(x.id)).id})}
  return{O,past:J.past}};
 const BAR=(l,D)=>`<span class="lb10" title="难度 ${l}，${D[l][0]}"><i>${[1,2,3,4,5].map(x=>`<u ${x<=l?'class="on"':''}></u>`).join('')}</i>难度 ${l}</span>`;
-function stair(p){const g=GRADE(),{O,past}=stations(p),M=p.tree==='math',D=M?LEVELS:LEVELS_CS,bk=past.filter(s=>M||s.lv>3),cn=p.k==='cn',
+function stair(p){const g=GRADE(),{O:Z,past}=stations(p),O=Z.filter(s=>!extra(s)),HD=Z.filter(extra),M=p.tree==='math',D=M?LEVELS:LEVELS_CS,cn=p.k==='cn',
  when=s=>{if(s.now){const x=s.ans.s;return x?(x[1]&&!gone(x[1])?`${short(x[1])} 截止报名`:`${short(x[2]||x[1])} 比赛`):''}return s.m?`每年 ${s.m} 月`:''},
  nm=s=>s.id?nick(s.id):s.zh,bt=(s,x)=>s.id?`<button data-c="${s.id}">${x}</button>`:`<a href="${s.act.src}" target="_blank" rel="noopener">${x}</a>`,
  ex=(t,a,z,up)=>a.length?`<p class="x10"><span>${t}</span>${a.map(s=>bt(s,nm(s)+(!up&&s.g>z.g?`（${s.g} 年级）`:''))).join('')}</p>`:'';
  /* USAMO 隔着一场 AIME，还限国籍和居住地，单独说清楚 */
- const ups=(a,z)=>{const u=a.filter(s=>s.id==='usamo'),r=a.filter(s=>s.id!=='usamo');return ex('考得好，接着考',r,z,1)+ex('AIME 也考得好，才有（限国籍和居住地）',u,z,1)},off=s=>s.now&&M&&!p.stops.some(x=>x[0]===s.id);
- return`<div class="sy sy22 ${M?'':'cs'}" style="--bg:${(M?LAND:JOB)[p.k][0]}">${faceOf(p)}<p><b>${M?p.n+'路线':p.n}</b>${p.say}</p></div><ol class="rt10 ${O.length>6?'two':''}" style="--n:${O.length>6?Math.ceil((O.length+1)/2):O.length}">${O.map(s=>`<li class="${s.now?'on':''}" data-gx="${+[s,...s.up,...s.also].some(x=>x.gx)}"><div class="fl10"><b class="num">${s.g}</b><span>年级${s.now?'<em>现在</em>':''}</span></div><div class="st10"><h3>${bt(s,nm(s))}</h3><p class="wn10">${when(s)}</p><p>${off(s)?`这场不在${p.n}路线上，今年先拿它练手，后面再接上。`:s.id?PURP[s.id]||isOf(s.c)+'。':s.nm||s.act.n+'。'}</p><p class="tg10">${BAR(s.lv,D)}${s.gx?'<em class="gx21">有亲子共学</em>':''}</p>${GATED(s)?`<p class="x10"><span>${GATE[s.id]}</span></p>`:''}${s.up[0]?.by?'':ups(s.up,s)}${ex('也可以考',s.also,s)}${s.up[0]?.by?ex(`${ALL.get(s.up[0].by).name} 考得好，接着考`,s.up,s,1):''}</div></li>`).join('')}<li class="end10"><div class="fl10"><i></i></div><div class="st10"><h3>${cn?'升学':'申请大学'}</h3></div></li></ol>
- <div class="ft10"><p class="sn">${cn?'国内升学主要看考试，比赛成绩不能当中小学招生的依据。':'比赛只是申请的一部分，学校成绩、文书和项目同样要紧。'}${bk.length?`更早的${bk.map(s=>s.id?`<button data-c="${s.id}">${nick(s.id)}</button>`:s.zh).join('、')}可以不补。`:''}${p.gap||''}${g?'':'选了年级，路线会从孩子现在的年级开始。'}</p><p class="lk10">${p.k==='us'||p.k==='uk'?'<a class="tl" href="#plan">英美双申怎么排</a>':''}<button class="tl" data-pic="route" data-rk="${p.k}">存成图片</button></p></div>
+ const ups=(a,z)=>{const u=a.filter(s=>s.id==='usamo'),r=a.filter(s=>s.id!=='usamo');return ex('考得好，接着考',r,z,1)+ex('先过 AIME，考得好才有（限国籍和居住地）',u,z,1)},off=s=>s.now&&M&&!p.stops.some(x=>x[0]===s.id);
+ return`<div class="sy sy22 ${M?'':'cs'}" style="--bg:${(M?LAND:JOB)[p.k][0]}">${faceOf(p)}<p><b>${M?p.n+'主办的比赛':p.n}</b>${p.say}</p></div><ol class="rt10 ${O.length>6?'two':''} ${HD.length&&M?O.length===1?'one28':'end28':''}" style="--n:${O.length>6?Math.ceil((O.length+1)/2):O.length}">${O.map(s=>`<li class="${s.now?'on':''}" data-gx="${+[s,...s.up,...s.also].some(x=>x.gx)}"><div class="fl10"><b class="num">${s.g}</b><span>年级${s.now?'<em>现在</em>':''}</span></div><div class="st10"><h3>${bt(s,nm(s))}</h3><p class="wn10">${when(s)}</p><p>${off(s)?`这场不是${p.n}主办的，可以混着考。`:s.now&&s.id==='kangaroo'&&(g>8||!FRESH())?(g>8?'高年级有单独的卷子，不是小学题。':'按年级分六级出卷，轻松保持手感。'):s.id?PURP[s.id]||isOf(s.c)+'。':s.nm||s.act.n+'。'}</p><p class="tg10">${BAR(s.lv,D)}${s.gx?'<em class="gx21">有亲子共学</em>':''}</p>${GATED(s)?`<p class="x10"><span>${GATE[s.id]}</span></p>`:''}${s.up[0]?.by?'':ups(s.up,s)}${ex('也可以考',s.also,s)}${s.up[0]?.by?ex(`${ALL.get(s.up[0].by).name} 考得好，接着考`,s.up,s,1):''}</div></li>`).join('')}<li class="end10"><div class="fl10"><i></i></div><div class="st10"><h3>${HD.length&&M?'高中不用考难的':cn?'升学':'申请大学'}</h3>${HD.length&&M?'<p>可以接着考袋鼠、澳洲 AMC，也可以停下来，把时间给成绩和项目。</p>':''}</div></li></ol>${HD.length?`<section class="br27"><h3>${M?'想挑战的孩子，再看这几场':p.n+'方向的比赛，会编程、想挑战再考'}</h3><p>都是可选的。不考这些，一样可以申请大学。</p><ul>${HD.map(s=>`<li><span>${s.g} 年级</span><div><b>${bt(s,nm(s))}</b><small>${[when(s),s.id?isOf(s.c):s.nm||s.act.n].filter(Boolean).join('，')}</small>${GATED(s)?`<small>${GATE[s.id]}</small>`:''}${ups(s.up,s)}${ex('也可以考',s.also,s)}</div>${BAR(s.lv,D)}</li>`).join('')}</ul></section>`:''}
+ ${M&&mixOf(p,Z.flatMap(s=>[s,...s.also]).map(s=>s.id)).length?`<p class="mx27"><b>别国的也能一起考</b>${mixOf(p,Z.flatMap(s=>[s,...s.also]).map(s=>s.id)).map(c=>`<button data-c="${c.id}">${nick(c.id)}</button>`).join('')}<span>少数比赛限国籍或学籍，点开就能看到。</span></p>`:''}
+ <div class="ft10"><p class="sn">${cn?'国内升学主要看考试，比赛成绩不能当中小学招生的依据。':'比赛只是申请的一部分，学校成绩、文书和项目同样要紧。'}${past.length?'前面没考过的，不用补。':''}${p.gap||''}${g?'':'选了年级，路线会从孩子现在的年级开始。'}</p><p class="lk10">${p.k==='us'||p.k==='uk'?'<a class="tl" href="#plan">看每一年的成长方案</a>':''}<button class="tl" data-pic="route" data-rk="${p.k}">存成图片</button></p></div>
  <section class="lv10"><h3>难度 1 到 5 是什么意思</h3><p>${M?'只看题目有多难，和年级没有关系。':'按学习的先后分，和年级没有关系。'}点一级，试一道那一级的题。</p><ol>${[1,2,3,4,5].map(l=>`<li><button class="bx" data-step="${l}" aria-expanded="false" style="--lf:${D[l][3]};--ik:${D[l][4]}">${pic(BOAT5[l],'60 44','bt22')}<i class="num">${l}</i><b>${D[l][0]}</b><small>${D[l][1]}</small></button></li>`).join('')}</ol></section>`}
 const paint=()=>{const e=document.querySelector('.way');if(!e)return;const s=SEL[TREE];e.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===s));e.classList.toggle('co',!!CO);const y=e.querySelector('.wy');y.innerHTML=stair(find(s));y.classList.remove('in');void y.offsetWidth;y.classList.add('in')};
 window.paintWay=paint;window.T9={SEL,find};

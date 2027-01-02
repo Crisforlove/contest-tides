@@ -10,7 +10,7 @@ const canGo=window.canGo=(id,m)=>!!all.get(id).s&&!GATE[id]&&!(id in LATE&&m<9);
 /* 9 月升一个年级 */
 /* beg＝入门：不分年级段，都走 ROUTE.S */
 window.pick=(grade,dir,m,top,beg)=>{const g=m>=9?grade+1:grade;if(g>12)return{g,grad:1,items:[]};
- const band=beg?'S':bandOf(g,top),items=[];let lead=0;
+ const band=beg==='K'?'K':beg?'S':bandOf(g,top),items=[];let lead=0;
  for(const [id,txt,only] of window.ROUTE[band][m]){const c=all.get(id);
   if(only&&(g<only[0]||g>only[1])||g<c.g[0]||g>c.g[1])continue;
   if(dir!=='all'&&c.line!=='both'&&c.line!==dir)continue;

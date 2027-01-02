@@ -582,3 +582,31 @@ button.bx{width:100%;text-align:left;border-radius:0;position:relative;transitio
 .dg .dh{grid-template-columns:84px 1fr;gap:14px}.dg .dh>svg{border-radius:4px 18px 4px 4px!important;padding:3px}
 .lv10 .bx .num,.lv10 .bx>b{margin:0!important}.a6 .acts .btn,#al9 .acts .btn{flex:1 1 auto;justify-content:center;text-align:center}
 }
+
+/* ── 第二十七轮：国家说清是主办方，高年级不必考难的，成长方案一次看一年 */
+.pq10 b{display:block;font-size:1.3rem;color:var(--navy);margin-bottom:4px}
+.ez27{margin:-8px 0 28px;padding:16px 20px;background:#FFF3C0;border-left:5px solid #F56202;color:#0A1F3D;line-height:1.6}.ez27 b{display:block;font-size:1.1rem}
+.rt10 .ex27 h3,.rt10 .ex27 .wn10{opacity:.78}.rt10 .ex27 .fl10 b{background:#fff;color:#0A1F3D;box-shadow:inset 0 0 0 2px #8AA0B5}
+.op27{display:inline-block;border:1.5px dashed #6B8299;border-radius:4px;padding:1px 9px;font-size:.9rem;color:#0A1F3D;margin:2px 0 6px}
+.mx27{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:26px 0 6px;padding:16px 20px;background:var(--soft);border-radius:4px}.mx27 button{min-height:40px;padding:0 14px;background:#fff;box-shadow:inset 0 0 0 1.5px #0A1F3D;border-radius:4px;font-weight:700;color:#0A1F3D}.mx27 button:hover{background:#FFE371}.mx27 span{color:var(--tx2);font-size:.92rem}
+.bd27{padding-top:30px;padding-bottom:64px}.wy27{color:var(--tx2);max-width:44em}
+.on27{margin:22px 0 34px}.on27 p:first-child{font-weight:700;color:#1259AF}.on27 h2{font-size:clamp(1.6rem,3.2vw,2.5rem);line-height:1.3;margin:4px 0 8px;text-wrap:balance}
+.tw27{display:grid;grid-template-columns:1fr 1fr;gap:56px}.cd27 .hb21{margin:0 0 18px}.cd27 .mo27{display:flex;align-items:center;gap:6px}.cd27>.mo27 b{font-size:2.6rem;line-height:1;color:#1259AF}.cd27 h3{font-size:1.5rem;margin:6px 0 4px}.cd27>.btn{margin-top:14px}.cd27 h4{margin:26px 0 0;font-size:1rem;color:var(--tx2)}.no27{color:#0A1F3D}
+.cd27 ul,.ot27 ul,.al27 ol{list-style:none;margin:0;padding:0}.cd27 li,.ot27 li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.cd27 li .mo27,.ot27 .mo27{display:block;color:var(--tx2)}.cd27 li .mo27 b,.ot27 .mo27 b{font-size:1.2rem;color:#0A1F3D}
+.cd27 li button,.ot27 li button{font-weight:700;color:#1259AF;text-align:left;text-decoration:underline;text-underline-offset:3px;min-height:28px}.cd27 li p,.ot27 li p{color:var(--tx2);margin:2px 0 0}.bd27 li em{font-style:normal;font-size:.84rem;border:1.5px dashed #8AA0B5;border-radius:4px;padding:0 7px;margin-left:8px;white-space:nowrap}.bd27 img{display:inline-block;vertical-align:-3px;margin-left:7px;border-radius:50%;box-shadow:0 0 0 1px #0A1F3D22}
+.ot27{margin-top:44px}.ot27 h2,.al27 h2{font-size:1.5rem}.ot27 ul{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.al27{margin-top:60px}.al27>p{color:var(--tx2);margin:2px 0 16px}.hd27,.al27 li button{display:grid;grid-template-columns:64px minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:20px;align-items:center;width:100%;text-align:left}.hd27{color:var(--tx2);font-size:.9rem;padding:0 14px 8px;border-bottom:2px solid #0A1F3D}
+.al27 li button{padding:13px 14px;border-bottom:1px solid var(--line);color:#0A1F3D;line-height:1.5;border-radius:0}.al27 li button:hover{background:var(--soft)}.al27 li button[aria-pressed=true]{background:#FFE371}.al27 li b{font-size:1.5rem}.al27 li span:nth-child(2){font-weight:700}.al27 li i{font-style:normal;color:var(--tx2)}.al27 li .k{display:none}
+@media(max-width:820px){.tw27,.ot27 ul{grid-template-columns:1fr;gap:40px}.ot27 ul{gap:0}.hd27{display:none}.al27 li button{grid-template-columns:38px minmax(0,1fr);gap:2px 12px;padding:14px 10px}.al27 li b{grid-row:1/4;align-self:start}.al27 li span{grid-column:2}.al27 li .k{display:inline;margin-right:8px}.ez27{margin-bottom:22px}}
+.pl27{padding-bottom:0!important}.bd27{padding-top:34px!important}
+
+/* 第二十八轮：难的收进分支，首页和成长方案同一个答案 */
+.br27{margin:30px 0 8px;padding:20px 24px;border:2px dashed #8AA0B5;border-radius:6px}.br27 h3{font-size:1.25rem}.br27>p{color:var(--tx2);margin:2px 0 8px}.br27 ul{list-style:none;margin:0;padding:0}.br27 li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;padding:12px 0;border-top:1px solid var(--line);align-items:start}.br27 li>span:first-child{font-weight:900}.br27 b button,.br27 b a{font-weight:700;color:#1259AF;text-decoration:underline;text-underline-offset:3px;text-align:left}.br27 small{display:block;color:var(--tx2);font-size:.95rem}.br27 .x10{margin:4px 0 0}
+.bd27 em.ps27{border:0!important;background:#E5EAEF;color:#3C5266}.bd27 em.du27{border:0!important;background:#F56202;color:#0A1F3D;font-weight:700}.bd27 .mo27 em{font-style:normal;font-size:.9rem;border-radius:4px;padding:2px 9px;margin-left:8px}
+.go27{display:none}
+@media(max-width:820px){.go27:not(:empty){display:block;margin:14px 0 0;position:relative;z-index:3}.go27 button{display:flex;width:100%;min-height:50px;align-items:center;gap:10px;padding:0 16px;background:#FFE371;color:#0A1F3D;border-radius:4px;text-align:left}.go27 i{font-style:normal;font-weight:700;margin-left:auto;white-space:nowrap}.br27{padding:16px}.br27 li{grid-template-columns:66px minmax(0,1fr)}.br27 .lb10{grid-column:2}}
+@media(min-width:821px){.rt10.end28{grid-template-columns:repeat(var(--n),minmax(0,1fr)) 260px}.rt10.one28{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rt10.one28>li::before,.rt10.one28 .end10 .fl10{display:none}.rt10.one28 .end10{padding-left:30px;border-left:4px solid #1259AF}}
+.k28{font-style:normal}.pa27{margin-top:36px;padding:14px 18px;background:var(--soft);color:var(--tx2)}.pa27 b{color:#0A1F3D;margin-right:10px}.pa27 button{color:#1259AF;font-weight:700;text-decoration:underline;text-underline-offset:3px}.mo27b{display:none}
+@media(max-width:820px){.s6 .k28{display:none}.s6 .rd21{gap:16px;flex-wrap:nowrap}.al27:not(.open) .far{display:none}.al27:not(.open) .mo27b{display:inline-flex;margin-top:16px}.pa27 b{display:block}}
+@media(max-width:820px){.s6,.tg9{display:grid!important;grid-template-columns:minmax(0,1fr)!important}.s6 .sj,.tg9 .sj,.go27{width:100%}}
+@media(max-width:820px){.hero .s6,.hero .go27{width:100%;max-width:none;justify-self:stretch}}

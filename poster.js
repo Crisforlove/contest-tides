@@ -12,10 +12,10 @@ const foot=(c,W,y)=>{c.fillStyle='#012033';font(c,400,24);c.fillText(`日期核�
 const wave=(c,x,y,w,h,a,b,H)=>{const q=(v,k)=>[x+v*w/300,y+k*h/60];c.fillStyle=a;c.beginPath();c.moveTo(...q(0,30));c.bezierCurveTo(...q(60,0),...q(100,0),...q(130,34));c.bezierCurveTo(...q(170,0),...q(240,-4),...q(300,22));c.lineTo(x+w,y+H);c.lineTo(x,y+H);c.fill();c.fillStyle=b;c.beginPath();c.moveTo(...q(0,44));c.bezierCurveTo(...q(80,60),...q(160,16),...q(300,40));c.lineTo(x+w,y+H);c.lineTo(x,y+H);c.fill()};
 /* 一条路线存成长图：和首页一样，从现在往下走，一个年级一站 */
 window.posterRoute=async k=>{const logo=await ready(),p=PATHS.find(q=>q.k===k),g=GRADE(),O10=stations(p).O,M=p.tree==='math',
-  S=O10,W=1080,rh=176,top=400,H=top+S.length*rh+230,[e,c]=mk(W,H),LX=250;
+  S=CHAL()?O10:O10.filter(s=>s.now||s.lv<4),W=1080,rh=176,top=400,H=top+S.length*rh+230,[e,c]=mk(W,H),LX=250;
  c.fillStyle='#fff';c.fillRect(0,0,W,H);c.fillStyle='#0B2A5B';c.fillRect(0,0,W,300);c.fillStyle='#FFE371';c.fillRect(0,300,W,8);c.fillStyle='#43A4E8';c.fillRect(0,308,W,8);
  c.drawImage(logo,W-56-190,54,190,190*logo.height/logo.width);let x0=56;if(M){const im=new Image;im.src=FLAGS[k==='uk'?'gb':k];await im.decode();c.drawImage(im,56,66,76,76);x0=152}
- c.fillStyle='#fff';font(c,900,66);c.fillText(p.n+(M?'路线':''),x0,128);c.fillStyle='#FFE371';font(c,700,34);c.fillText(g?`从 ${g} 年级开始`:'从头开始',56,196);c.fillStyle='#fff';font(c,400,28);text(c,p.say,56,240,W-112,38);
+ c.fillStyle='#fff';font(c,900,66);c.fillText(p.n+(M?'主办的比赛':''),x0,128);c.fillStyle='#FFE371';font(c,700,34);c.fillText(g?`从 ${g} 年级开始`:'从头开始',56,196);c.fillStyle='#fff';font(c,400,28);text(c,p.say,56,240,W-112,38);
  const Y=i=>top+i*rh,yb=Y(S.length)+4;c.fillStyle='#1259AF';c.fillRect(LX-3,Y(0),6,yb-Y(0));let lg=0;
  const dot=(y,f)=>{c.beginPath();c.arc(LX,y,14,0,7);c.fillStyle=f;c.fill();c.lineWidth=6;c.strokeStyle='#1259AF';c.stroke()};
  S.forEach((s,i)=>{const y=Y(i),L=(M?LEVELS:LEVELS_CS)[s.lv];
@@ -23,7 +23,7 @@ window.posterRoute=async k=>{const logo=await ready(),p=PATHS.find(q=>q.k===k),g
   c.fillStyle=L[3];c.beginPath();c.roundRect(LX+44,y-26,104,44,7);c.fill();c.fillStyle=L[4];font(c,900,25);c.textAlign='center';c.fillText(`难度 ${s.lv}`,LX+96,y+5);c.textAlign='left';
   c.fillStyle='#012033';let z=40;const nm=s.id?nick(s.id):s.zh;do{font(c,900,z--)}while(c.measureText(nm).width>560);c.fillText(nm,LX+168,y+9);
   const q=s.now?s.ans?.s:null,w=s.now?(q?(q[1]&&!gone(q[1])?`${short(q[1])} 截止报名`:`${short(q[2]||q[1])} 比赛`):''):s.m?`每年 ${s.m} 月`:'';
-  font(c,400,27);c.fillStyle='#476073';c.fillText([w,s.id&&GATE[s.id]?'要先晋级':'',s.gx?'有亲子共学':''].filter(Boolean).join('，'),LX+168,y+50);const e9=[s.up.length?'考得好，接着考 '+s.up.map(x=>nick(x.id)).join('、'):'',s.also.length?'也可以考 '+s.also.map(x=>x.id?nick(x.id):x.zh).join('、'):''].filter(Boolean).join('；');if(e9){let f=24;do{font(c,400,f--)}while(c.measureText(e9).width>W-LX-168-40&&f>15);c.fillText(e9,LX+168,y+88)}});
+  font(c,400,27);c.fillStyle='#476073';c.fillText([w,s.id&&GATE[s.id]?'要先晋级':'',!s.now&&s.lv>=4&&!CHAL()?'可选':'',s.gx?'有亲子共学':''].filter(Boolean).join('，'),LX+168,y+50);const e9=[s.up.length?'考得好，接着考 '+s.up.map(x=>nick(x.id)).join('、'):'',s.also.length?'也可以考 '+s.also.map(x=>x.id?nick(x.id):x.zh).join('、'):''].filter(Boolean).join('；');if(e9){let f=24;do{font(c,400,f--)}while(c.measureText(e9).width>W-LX-168-40&&f>15);c.fillText(e9,LX+168,y+88)}});
  dot(yb,'#1259AF');c.fillStyle='#012033';font(c,900,36);c.textAlign='right';c.fillText(k==='cn'?'升学':'申请大学',LX-32,yb+12);c.textAlign='left';
  c.fillStyle='#EEF4F9';c.fillRect(0,H-100,W,100);c.fillStyle='#476073';font(c,400,24);c.fillText(`难度按题目分五级，和年级没有关系。核对于 ${fmt(CHECKED)}，以主办方通知为准。`,56,H-42);return e};
 window.posterYear=async()=>{const logo=await ready(),n=pick(st.g,st.d,9,st.t,!st.n).grad?8:12,R=n/(n===8?2:3),cols=n/R,W=1080,g=14,cw=(W-112-(cols-1)*g)/cols,ch=n===8?330:392,top=250,H=top+R*(ch+g)+96,[e,c]=mk(W,H);
