@@ -3,7 +3,7 @@
 const C=window.CONTESTS,L=window.LEARN,all=window.ALL=new Map([...C,...L].map(c=>[c.id,c]));
 const bandOf=window.bandOf=(g,top)=>g<=5?'A':g<=7?'B':g<=9?'C':top&&g>=11?'E':'D';
 /* 不能直接报名的：要先晋级、受邀或入选。不进推荐，单独列出来 */
-const GATE=window.GATE={aime:'AMC10 或 AMC12 过了分数线才能参加',usamo:'AIME 成绩够高才会受邀',noip:'要有 CSP-S 成绩',noi:'进省队才能参加',cmocn:'进省队才能参加',imo:'进国家队才能参加',ioi:'进国家队才能参加',ioai:'进国家队才能参加',robocup:'先过地区选拔才能参加'};
+const GATE=window.GATE={aime:'AMC10 或 AMC12 过了分数线才能参加',usamo:'AIME 成绩够高才会受邀',cmoca:'COMC 考得好才会受邀，限加拿大籍或在加拿大长住、读书的学生',noip:'要有 CSP-S 成绩',noi:'进省队才能参加',cmocn:'进省队才能参加',imo:'进国家队才能参加',ioi:'进国家队才能参加',ioai:'进国家队才能参加',robocup:'先过地区选拔才能参加'};
 /* 上半年的场次只给去年晋级或已经报名的人，新报名要等秋冬 */
 const LATE=window.LATE={acsl:['ACSL 后三轮','上一年 12 月过了资格轮才能报'],bmo:['BMO 第二轮','上一年第一轮获奖才能报'],pumac:0};
 const canGo=window.canGo=(id,m)=>!!all.get(id).s&&!GATE[id]&&!(id in LATE&&m<9);

@@ -1,6 +1,6 @@
 /* 第二批细节和每场的备赛建议。soft:1＝按往届规则或公众号赛事指南整理，网页会提醒以当年通知为准 */
 (()=>{
-const T='2027-01-01',WX='在官网报名',A=(id,o)=>{DEEP[id]={...(DEEP[id]||{}),...o,upd:T}};
+const T='2027-01-02',WX='在官网报名',A=(id,o)=>{DEEP[id]={...(DEEP[id]||{}),...o,upd:T}};
 const S=(id,o)=>A(id,{...o,soft:1});
 S('usamo',{reg:'不能自己报名，按 AIME 成绩邀请',q:'证明题，两天共 6 题',award:'成绩靠前的进美国队集训'});
 S('aime',{reg:'不能自己报名，AMC10 或 AMC12 过线后由考点安排',award:'没有单独的奖牌，成绩决定能不能进美国数学奥赛'});
@@ -25,7 +25,7 @@ S('usaaio',{fmt:'三轮。第一轮线上，第三轮 2026 年在哈佛举行，
 S('noai',{en:'National Olympiad in AI, China',fmt:'先水平测试，再中国站。成绩好的进国家队选拔。',reg:'在官网报名',topic:'机器学习、编程',brief:'国际人工智能奥赛的中国区选拔。'});
 S('ioai',{fmt:'个人赛加团队挑战。',reg:'由各国国家队派出',topic:'机器学习、编程',hist:'2024 年第一次举办，在保加利亚。2027 年在新加坡，由南洋理工大学等合办。'});
 S('kaggle',{fmt:'每场比赛几周到三个月，线上交结果，实时排名。',reg:'注册账号就能参加；18 岁以下要家长同意，有的奖金赛不能领奖',q:'用给的数据训练模型、交预测结果',topic:'机器学习、数据分析',award:'大赛有奖牌和奖金，练习赛没有',brief:'全球最大的数据科学比赛平台，新手先从练习赛开始。'});
-S('technovation',{fmt:'按 8–12、13–15、16–18 岁分三组，线上提交后逐级评选。',reg:'1–5 人组队，有导师指导，免费',q:'做一个解决社会问题的应用，再写商业计划',topic:'应用开发、产品、表达',brief:'给女生办的科技创业赛。'});
+S('technovation',{fmt:'按 8–12、13–15、16–18 岁分三组，线上提交后逐级评选。',reg:'1–5 人组队，有导师指导，免费',q:'做一个解决社会问题的应用，再写商业计划',topic:'应用开发、产品、表达',brief:'全球中小学生的科技创业赛，原来只收女生，2027 年起加了男女都能报的混合赛道。'});
 S('castic',{en:'China Adolescents Science and Technology Innovation Contest',fmt:'学校、省、全国逐级评审，8 月全国决赛。',reg:'由学校和省里推荐',q:'科技创新项目，加现场答辩',topic:'科学研究、创新',award:'分一、二、三等奖',brief:'中国科协等单位主办的国家级赛事。'});
 S('ssc',{fmt:'一轮，提交后由苹果评审。2026 年在 2 月提交，3 月下旬公布。',award:'获奖者有奖品，少数优秀的受邀去苹果全球开发者大会'});
 S('picoctf',{fmt:'线上两周左右，之后题目一直开放练习。',reg:'在官网注册，免费',q:'夺旗题：解密码、找网页漏洞、分析文件',topic:'网络安全、密码',award:'美国的中学队有名次奖，其他人可以参加但不领奖',brief:'卡内基梅隆大学办的，适合第一次接触网络安全。'});
@@ -68,7 +68,7 @@ for(const k in PS)if(!DEEP[k]?.past)DEEP[k]={...(DEEP[k]||{}),past:PS[k]};
 /* 在哪考、考哪级、多少钱：2027-01-01 从报名页逐场抄的。页面没写的不填 */
 const SC='在合作学校里考，学校可以申请线上',AF=[[1,2,'A'],[3,4,'B'],[5,6,'C'],[7,8,'D'],[9,10,'E'],[11,12,'F']];
 const EX={kangaroo:{at:SC,grp:AF},cat:{at:'学校纸考、机考或线上',grp:AF},ilo:{at:'在学校机考',grp:[[5,8,'初'],[9,12,'高']]},mathleague:{at:'资格轮和全国轮在线上考'},zijing:{at:SC},amc8:{at:SC},
-acsl:{at:'线上或学校机考',grp:[[3,6,'小学']]},bebras:{fee:'每人 150 元'},seamo:{at:SC,grp:[[2,3,'A'],[4,5,'B'],[6,7,'C'],[8,9,'D'],[10,11,'E'],[12,12,'F']]},amcau:{at:SC,grp:[[3,5,'A'],[6,7,'B'],[8,9,'C'],[10,11,'D'],[12,12,'E']]},
+acsl:{at:'线上或学校机考',grp:[[3,6,'小学']]},bebras:{fee:'每人 150 元'},seamo:{at:SC,grp:[[1,1,'Pre-A'],[2,3,'A'],[4,5,'B'],[6,7,'C'],[8,9,'D'],[10,11,'E'],[12,12,'F']]},amcau:{at:SC,grp:[[1,2,'Pre-A'],[3,5,'A'],[6,7,'B'],[8,9,'C'],[10,11,'D'],[12,12,'E']]},
 ukcc:{at:'线上或学校机考，线上要有带摄像头的电脑和手机',grp:[[1,6,'A'],[7,8,'B'],[9,10,'C'],[11,12,'D']]},cos:{at:'线上或学校机考',grp:[[2,4,'A'],[5,6,'B']]},imc:{at:SC},aimoau:{at:SC},cjmc:{at:SC}};
 for(const k in EX)DEEP[k]={...(DEEP[k]||{}),...EX[k]};
 })();
@@ -117,8 +117,47 @@ const BK=['官方往年卷','https://berkeley.mt/archives/'];
 N('bmt',{past:BK,q:'车轮战 9 组，每组 3 题；个人挑战分综合和专项',hist:'由伯克利的学生社团举办，已有 16 年。'});N('bmmt',{past:BK});
 N('mbit',{fmt:'最多 3 人一队，按水平分三个组别。',reg:'在官网报名',q:'编程题',award:'每个组别的前几名有奖品',past:['官方往年题','https://mbit.mbhs.edu/archive']});
 N('teamscode',{en:'TeamsCode Programming Contest',fmt:'线上，最多 4 人一队。',reg:'在官网报名',q:'算法编程题',award:'前几名有现金和软件等奖品',hist:'2017 年由高中生创办。',past:['官方往年比赛','https://www.teamscode.org/contests']});
-N('ccl',{en:'Continental Calculus League',fmt:'一轮，160 分钟。',q:'32 道题，选择和填空，分 4 组',topic:'导数、原函数、极限',award:'学校奖按前 6 名的总分评',hist:'1980 年由两位美国数学教练创办。'});
+N('ccl',{en:'Continental Calculus League',fmt:'一轮，160 分钟。',q:'32 道题，选择和填空，分 4 组',topic:'导数、原函数、极限',award:'学校奖按前 6 名的总分评',hist:'主办方是北美数学联盟，1980 年由两位美国数学教练创办。'});
 N('jhmt',{en:'Johns Hopkins Mathematics Tournament',hist:'由约翰斯·霍普金斯大学的学生举办，已有 26 年。'});
 N('arml',{past:['官方样题','http://arml.com/']});
 N('cos',{q:'35–40 个闯关任务，代码越短分越高'});
+N('wtmc',{fmt:'两天，4 人一队，几个环节轮着来：团队题、数字纵横、时空穿梭、接力。初中、高中组另有海报。高分队可以去英国总决战。',q:'四五个环节，多数 45 分钟',reg:'4 人组队，在阿思丹官网报名'});
 })();
+/* 官网：只收主办方自己的网站，逐个打开核对过（2027-01-02）。公众号文章、新闻、第三方汇总都不算。
+   c.off 官网，c.enr 阿思丹的国内报名页；两样都没有就照实写没找到 */
+(()=>{const O={castic:'https://www.cyscc.org/castic/',diamond:'https://diamondchallenge.org/',advx:'https://www.adventure-x.cn/',pennapps:'https://pennapps.com/',waicy:'https://www.waicy.org/',cyberpat:'https://www.uscyberpatriot.org/',ncl:'https://nationalcyberleague.org/',ibcol:'https://www.ibcol.org/',scodex:'https://codecrunchglobal.vercel.app/',sgadesign:'https://www.stheadline.com/zh-hans/theme/shmdesign_hk/深港澳青少年创意设计大赛',
+aichuang:'https://www.china61.org.cn/',xiwang:'http://www.hopecup.org/',songqingling:'https://sclaci.sclc2017.org/',trading:'https://www.stevens.edu/school-business-high-school-programs-trading-day',
+amc8:'https://maa.org/student-programs/amc/',amc10:'https://maa.org/student-programs/amc/',amc12:'https://maa.org/student-programs/amc/',kangaroo:'https://www.aksf.org/',seamo:'https://seamo-official.org/',amcau:'https://amt.edu.au/amc',aimoau:'https://amt.edu.au/aimo',cat:'https://amt.edu.au/cat',
+jmc:'https://ukmt.org.uk/junior-challenges',jmo:'https://ukmt.org.uk/junior-challenges',imc:'https://ukmt.org.uk/intermediate-challenges',ukmtoly:'https://ukmt.org.uk/intermediate-challenges',smc:'https://ukmt.org.uk/senior-challenges',mcgmog:'https://ukmt.org.uk/competitions',bmo:'https://bmos.ukmt.org.uk/',
+cjmc:'https://cms.math.ca/competitions/cjmc/',clmc:'https://cms.math.ca/competitions/clmc/',comc:'https://cms.math.ca/competitions/comc/',mathleague:'https://mathleague.org/',cml:'https://www.cmleague.com/',ccl:'https://www.cmleague.com/',copo:'https://www.copernicusolympiad.com/',arml:'https://www.arml.com/',pumac:'https://pumac.princeton.edu/',smt:'https://www.stanfordmathtournament.org/',mmaths:'https://www.mmaths.org/',bmmt:'https://berkeley.mt/',bmt:'https://berkeley.mt/',jhmt:'https://math.jhu.edu/~mathclub/jhmt.html',
+bebras:'https://www.bebras.org/',ukcc:'https://ukctchallenges.org/',ilo:'https://www.logicolympiad.org/',acsl:'https://www.acsl.org/',calico:'https://calico.cs.berkeley.edu/'};
+window.NOTOFF=/weixin|aseeder|seedasdan|news\.cn|xinhuanet|zizzs|100xuexi|sohu|163\.com|bendibao|baike|zhihu/;
+for(const c of CONTESTS){c.off=O[c.id]||(c.src&&!NOTOFF.test(c.src)?c.src:'');if(/aseeder/.test(c.src||''))c.enr=c.src}})();
+/* 英文名：按主办方网页上的写法改过（2027-01-02） */
+(()=>{for(const [k,v] of Object.entries({seamo:'Southeast Asian Mathematical Olympiad',xiwang:'International Hope Cup Mathematics Invitational',gangao:'Hong Kong & Macao Mathematical Olympiad Open Contest',calico:'CALICO Informatics Competition',ctmc:'Canadian Team Mathematics Contest',mmaths:'Math Majors of America Tournament for High Schools (MMATHS) / Girls in Math (GiM)',codequest:'Code Quest / CYBERQUEST',zijing:'MathConceptition',wtmc:'Team Maths Challenge (UKMT)',ukcc:'The Coding Challenge (UKCC)'}))DEEP[k]={...(DEEP[k]||{}),en:v};
+const w=CONTESTS.find(c=>c.id==='wtmc');w.src=w.enr='https://aseeder.asia/ukmt-tmc/',w.off='https://ukmt.org.uk/competitions';CONTESTS.find(c=>c.id==='roblox').off='https://rna.roblox.cn/'})();
+
+/* 2027-01-02 两位 AI 评审后，对着主办方网页改的 */
+(()=>{const U=(id,o)=>{DEEP[id]={...(DEEP[id]||{}),...o}};
+U('diamond',{fmt:'1 月交方案，2 月公布晋级，入围的队 4 月去现场决赛。',reg:'2–4 人组队，要有一位满 21 岁的成年人做指导，在官网报名',past:undefined});
+U('cmoca',{award:'金、银、铜奖和荣誉奖。',reg:'不能自己报名，要受邀。2 月 18 日中午（美东时间）前完成登记'});
+U('comc',{fmt:'加拿大国家队的首轮选拔。中国区页面写，达到分数线的中国学生可以受邀参加第二轮；加拿大数学会的正式选拔限加拿大籍或在加拿大长住、读书的学生。'});
+U('usaaio',{zh:'北美人工智能奥赛',en:'USA–North America AI Olympiad (USA-NA-AIO)',fmt:'三轮，每一轮都要有人现场监考。第三轮 2026 年在哈佛举行，之后选国家队。',q:'第一轮分两部分：推导 60 分钟，写代码 75 分钟',reg:'在官网报名，自己找监考老师'});
+U('jaio',{award:'分最高荣誉、高荣誉、荣誉三档，分数线还没公布',q:'40 道单选，60 分钟，满分 300。答对 7.5 分，不答 1.5 分，答错 0 分',reg:'在官网报名，自己找监考老师，还要装监考软件、准备两个摄像头'});
+U('usaco',{fmt:'铜、银、金、白金四级，每级考过了升级。一季三场线上赛，全球都能考；之后的 US Open 只邀请美国选手。'});
+U('ilo',{q:'10 道交互题，逻辑网格、推理和证明，在学校机考'});
+U('aimoau',{brief:'澳大利亚数学联合会主办，和澳洲 AMC 是两场比赛，可以直接报。国内 9 月考，比 AMC 早一个月。'});
+U('amcau',{fmt:'一轮，按年级分 6 级。',award:'一等奖前 3%，二等奖前 20%，三等奖前 55%；12 年级是 5%、25%、60%。分年级评。'});
+U('bmo',{fmt:'两轮。英国约前 100 名进第二轮，中国学生按当年划的分数线晋级。英国国家队从第二轮里选。'});
+U('smc',{q:'22 道单选加 3 道填空，90 分钟。先给 25 分，答对加 4 分，答错扣 1 分，满分 125'});
+U('imc',{q:'25 道单选，60 分钟。第 16–20 题答错扣 1 分，第 21–25 题扣 2 分'});
+U('ukmtoly',{fmt:'IMC 的进阶轮：8 年级及以下考 Cayley，9 年级考 Hamilton，10 年级考 Maclaurin。'});
+U('amc10',{q:'25 道单选，75 分钟，满分 150。答对 6 分，不答 1.5 分，答错 0 分'});
+U('amc12',{q:'25 道单选，75 分钟，满分 150。答对 6 分，不答 1.5 分，答错 0 分'});
+U('seamo',{why:'一到两个年级共用一套卷，分年级评奖。前面多是课内题，后面的填空题才是奥数题型。所以它的难度是 2，不是 5：名字里有“奥林匹克”，不等于难到奥赛。'});
+U('trading',{fmt:'两场分开报。史蒂文斯场 2 月线上交易，前 30 名受邀 4 月 30 日去学校决赛；达拉斯场 6 月到 8 月线上。',fee:'史蒂文斯场每人 25 美元，不退'});
+U('moems',{reg:'由学校、机构或在家上学的家庭组队，每队最多 35 人；个人报名有限制',award:'金针前 2%，银针是第 3%–10%，绣章前 50%'});
+U('mathleague',{reg:'同校组队，3–8 年级 4 人，9–12 年级 6 人。在阿思丹网站或小程序报名，也可以由学校统一报'});
+U('xinxi',{fmt:'先地区复赛，再全国总决赛。',reg:'在官网报名，免费，主办方不委托任何机构代报',upd:'2027-01-02'});
+U('ssc',{q:'交一个三分钟能体验完的应用，要能离线运行，内容用英文，压缩包不超过 500 MB'});
+U('swiftcn',{prep:'自己一个人做的作品，可以按两边的要求各改一版。团队作品不能拿去交苹果的学生挑战赛。'})})();
